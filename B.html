@@ -1,0 +1,678 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eaf6ff"><title>VEXO — CREATE. CODE. PUBLISH.</title><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<style>
+:root{--blue:#168cf0;--blue2:#70caff;--ink:#12304c;--muted:#6d8499;--line:#dcecf8;--glass:#ffffffc9;--shadow:0 18px 55px #267bb51a}*{box-sizing:border-box}body{margin:0;font-family:Vazirmatn,sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 0,#c9eaff 0,transparent 28%),radial-gradient(circle at 95% 15%,#dff4ff 0,transparent 30%),linear-gradient(135deg,#f8fcff,#eaf6ff);min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1450px;margin:auto;padding:20px}.glass{background:#ffffffa8;backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%);border:1px solid #ffffffd9;border-radius:22px;box-shadow:0 18px 55px #267bb51a,inset 0 1px #ffffffb8}.btn,.field,.editor,.preview,.item,.feature,.stat,.ad,.modal{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.btn{background:#ffffff9c;border:1px solid #ffffffd9;box-shadow:0 6px 18px #3a91c51a}.field{background:#ffffffb8;border-color:#ffffff}.page{display:none;animation:pageIn .22s ease}.page.active{display:block}@keyframes pageIn{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}.bottomnav{display:flex}.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.market-card{padding:16px;border:1px solid #ffffffd9;border-radius:18px;background:#ffffffa8;backdrop-filter:blur(16px);box-shadow:var(--shadow)}.market-card h3{margin:4px 0 8px}.market-banner{padding:28px;border-radius:24px;background:linear-gradient(125deg,#d9f2ffdc,#ffffffb8 55%,#a9ddffb8);border:1px solid white;box-shadow:var(--shadow)}.market-price{font-size:20px;font-weight:900;color:#0878d4}.field:focus{background:#fff}.pagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0 18px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.formgrid .full{grid-column:1/-1}.top{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;gap:12px;position:sticky;top:8px;z-index:5}.brand{font-weight:900;font-size:25px;letter-spacing:2px;color:#0878d4;display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#8cdbff,#0878df);display:grid;place-items:center;color:white;font-size:25px}.nav,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{padding:10px 15px;border-radius:13px;background:#edf7ff;color:#176ba9;font-weight:700;border:1px solid #d5ebfb}.btn.primary{background:linear-gradient(120deg,#168cf0,#56bfff);color:#fff;box-shadow:0 8px 20px #168cf044}.btn.dark{background:#12304c;color:#fff}.btn.danger{background:#fff0f0;color:#b43d3d}.btn:disabled{opacity:.5;cursor:wait}.hero{padding:42px 28px;margin:20px 0;display:grid;grid-template-columns:1.3fr .7fr;gap:22px;align-items:center;overflow:hidden}.hero h1{font-size:clamp(34px,5vw,58px);line-height:1.25;margin:10px 0}.hero p,.muted{color:var(--muted)}.heroart{height:220px;border-radius:28px;background:linear-gradient(145deg,#c7edff,#f8fdff);display:grid;place-items:center}.orb{width:145px;height:145px;border-radius:45px;transform:rotate(-12deg);background:linear-gradient(145deg,#8bdcff,#0879df);box-shadow:0 25px 55px #168cf055;display:grid;place-items:center;color:white;font-size:95px;font-weight:900}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 13px;gap:12px}.sectionhead h2{margin:0;font-size:21px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.feature,.panel{padding:17px}.feature b{display:block;margin:8px 0}.feature p{margin:0;color:var(--muted);font-size:13px}.ico{width:40px;height:40px;border-radius:13px;background:#e3f4ff;display:grid;place-items:center;font-size:21px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{padding:15px}.stat strong{font-size:25px;color:var(--blue);display:block}.workspace{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(280px,.85fr);gap:12px;min-height:560px}.field{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}.field:focus{border-color:#65baff;box-shadow:0 0 0 3px #65baff22}.filelist{display:flex;flex-direction:column;gap:5px;margin-top:12px}.fileitem{padding:9px;border-radius:10px;text-align:right;background:transparent;color:#48647d;width:100%;display:flex;justify-content:space-between}.fileitem.active,.fileitem:hover{background:#e8f5ff;color:#0878d4}.editor{width:100%;height:420px;resize:vertical;border:1px solid #d8e9f6;border-radius:14px;padding:14px;direction:ltr;text-align:left;background:#f9fcff;color:#16344e;font:13px/1.65 ui-monospace,Consolas,monospace;tab-size:2}.preview{width:100%;height:480px;border:1px solid var(--line);border-radius:14px;background:white}.ad{padding:15px;margin-top:18px;background:linear-gradient(110deg,#e1f4ff,#fff);border:1px solid #cdeaff;border-radius:18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.modalback{position:fixed;inset:0;background:#0b294766;display:none;place-items:center;padding:15px;z-index:20}.modal{width:min(520px,100%);padding:22px;max-height:90vh;overflow:auto}.modal h2{margin-top:0}.modal .field{margin:5px 0 10px}.toast{position:fixed;bottom:18px;left:18px;background:#12304c;color:#fff;padding:12px 17px;border-radius:12px;z-index:30;display:none;max-width:90vw}.hide{display:none!important}.tag{font-size:11px;background:#e4f4ff;color:#0878d4;border-radius:20px;padding:4px 9px}.dbgrid{display:grid;grid-template-columns:260px 1fr;gap:12px}.items{display:grid;gap:8px}.item{background:white;border:1px solid var(--line);border-radius:13px;padding:11px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;background:white}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}code{direction:ltr;unicode-bidi:embed}
+@media(max-width:1000px){.workspace{grid-template-columns:200px 1fr}.previewpanel{grid-column:1/-1}.cards,.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){body{padding-bottom:90px}.wrap{padding:11px}.top{position:static;align-items:flex-start;flex-direction:column}.nav .btn{font-size:12px;padding:8px}.hero{grid-template-columns:1fr;padding:25px 18px}.heroart{height:145px}.orb{width:100px;height:100px;font-size:68px}.cards,.stats{grid-template-columns:1fr 1fr}.workspace,.dbgrid{grid-template-columns:1fr}.editor{height:330px}.preview{height:350px}.sectionhead{align-items:flex-start;flex-direction:column}.ad{align-items:flex-start;flex-direction:column}.bottomnav{display:flex;position:fixed;z-index:15;bottom:9px;left:9px;right:9px;padding:8px;justify-content:space-around;gap:4px;border-radius:22px;background:#ffffffc9;backdrop-filter:blur(24px);border:1px solid #fff;box-shadow:0 12px 40px #176ba933}.bottomnav button{flex:1;min-width:0;padding:9px 3px;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;color:#48647d;border:1px solid transparent}.bottomnav button.active{background:#dff2ff;color:#0878d4;border-color:#fff}.market-grid,.formgrid{grid-template-columns:1fr 1fr}.pagehead{align-items:flex-start;flex-direction:column}}@media(max-width:420px){.market-grid,.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}}
+
+/* VEXO ICE GLASS — visual layer only; existing markup and behavior preserved */
+:root{
+ --blue:#168dff;--blue2:#63d5ff;--ice:#dff6ff;--ink:#102b4b;--muted:#607d98;
+ --line:#cfeaff;--glass:rgba(255,255,255,.62);
+ --shadow:0 22px 65px rgba(27,133,204,.13);
+ --ice-glow:0 0 42px rgba(71,190,255,.20);
+}
+html{scroll-behavior:smooth}
+body{
+ background:
+  radial-gradient(ellipse at 12% 4%,rgba(126,220,255,.45),transparent 30%),
+  radial-gradient(ellipse at 88% 12%,rgba(157,205,255,.42),transparent 32%),
+  radial-gradient(ellipse at 50% 100%,rgba(204,239,255,.55),transparent 38%),
+  linear-gradient(145deg,#f8fdff 0%,#eaf7ff 48%,#f4faff 100%);
+ background-attachment:fixed;
+}
+.glass,.market-card,.market-banner,.item,.stat,.feature,.ad,.modal,.top,.bottomnav,
+.panel,.heroart,.preview,.field,.btn{
+ transition:background .28s ease,border-color .28s ease,box-shadow .32s ease,
+ transform .32s cubic-bezier(.2,.8,.2,1),filter .32s ease;
+}
+.glass,.market-card,.panel,.feature,.stat,.item,.modal,.top,.bottomnav{
+ background:rgba(255,255,255,.58);
+ border:1px solid rgba(255,255,255,.88);
+ box-shadow:0 18px 55px rgba(36,133,190,.11),inset 0 1px 0 rgba(255,255,255,.95);
+ backdrop-filter:blur(24px) saturate(175%);
+ -webkit-backdrop-filter:blur(24px) saturate(175%);
+}
+.glass:hover,.market-card:hover,.feature:hover,.stat:hover{
+ transform:translateY(-4px);
+ box-shadow:0 24px 65px rgba(36,133,190,.17),0 0 32px rgba(92,202,255,.12),inset 0 1px 0 #fff;
+}
+.btn{
+ position:relative;overflow:hidden;
+ background:rgba(255,255,255,.68);color:#17659d;
+ border:1px solid rgba(255,255,255,.95);
+ box-shadow:0 8px 22px rgba(37,130,190,.10),inset 0 1px 0 #fff;
+}
+.btn::after{
+ content:"";position:absolute;inset:-80% auto -80% -45%;width:35%;
+ transform:rotate(22deg) translateX(-220%);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);
+ transition:transform .7s ease;pointer-events:none;
+}
+.btn:hover::after{transform:rotate(22deg) translateX(520%)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 13px 28px rgba(22,141,255,.18)}
+.btn:active{transform:translateY(1px) scale(.975)}
+.btn.primary{
+ background:linear-gradient(120deg,#087bea,#45c5ff 58%,#83e3ff);
+ border-color:rgba(255,255,255,.75);color:white;
+ box-shadow:0 12px 28px rgba(22,141,255,.27),inset 0 1px 0 rgba(255,255,255,.5);
+}
+.btn.primary:hover{box-shadow:0 16px 38px rgba(22,141,255,.35),0 0 25px rgba(88,207,255,.28)}
+.btn.dark{background:linear-gradient(135deg,#123b64,#185a8b);color:#fff}
+.field{
+ background:rgba(255,255,255,.72);border:1px solid rgba(190,225,247,.85);
+ box-shadow:inset 0 1px 3px rgba(34,116,165,.035);
+}
+.field:focus{
+ background:rgba(255,255,255,.96);border-color:#65caff;
+ box-shadow:0 0 0 4px rgba(72,190,255,.14),0 8px 22px rgba(50,155,210,.08);
+}
+.top{box-shadow:0 12px 38px rgba(32,119,178,.10)}
+.brand{background:linear-gradient(100deg,#0876d8,#26b9ed 60%,#68d9ff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.logo,.orb{background:linear-gradient(145deg,#a8efff 0%,#36baff 42%,#0875df 100%);box-shadow:0 18px 42px rgba(15,139,226,.28),inset 0 2px 3px rgba(255,255,255,.55)}
+.heroart{background:linear-gradient(145deg,rgba(218,247,255,.9),rgba(255,255,255,.62));border:1px solid rgba(255,255,255,.95);box-shadow:var(--ice-glow)}
+.market-banner{background:linear-gradient(125deg,rgba(204,243,255,.86),rgba(255,255,255,.72) 52%,rgba(173,224,255,.72));backdrop-filter:blur(24px)}
+.market-card{background:rgba(255,255,255,.64)}
+.market-price,.stat strong{color:#087fdc}
+.tag,.ico,.fileitem.active,.fileitem:hover{background:rgba(206,240,255,.82);color:#0877c9}
+.fileitem{transition:all .22s ease}
+.fileitem:hover{transform:translateX(-3px)}
+/* Mixed editor: light glass workspace, focused dark code surface */
+.editor{
+ background:linear-gradient(145deg,#101d31,#142b45 65%,#10243a);
+ color:#d8f3ff;border:1px solid rgba(115,190,232,.28);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 16px 35px rgba(9,34,59,.18);
+ caret-color:#68dcff;
+}
+.preview{background:#fff;box-shadow:0 12px 32px rgba(28,108,160,.08)}
+.ad{background:linear-gradient(110deg,rgba(210,243,255,.85),rgba(255,255,255,.72));border-color:rgba(255,255,255,.95)}
+.modalback{background:rgba(10,42,72,.42);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.modal{background:rgba(248,253,255,.82);border-color:rgba(255,255,255,.95);box-shadow:0 30px 90px rgba(10,65,108,.25)}
+.toast{box-shadow:0 16px 42px rgba(8,49,82,.25);border:1px solid rgba(255,255,255,.18)}
+table{background:rgba(255,255,255,.68)}
+td,th{border-color:rgba(188,222,244,.75)}
+.page.active{animation:icePageIn .48s cubic-bezier(.2,.8,.2,1)}
+@keyframes icePageIn{0%{opacity:0;transform:translateY(13px) scale(.992);filter:blur(3px)}100%{opacity:1;transform:none;filter:blur(0)}}
+@keyframes iceFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.heroart .orb{animation:iceFloat 4.2s ease-in-out infinite}
+.market-banner{position:relative;overflow:hidden}
+.market-banner::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-75px;top:-115px;background:rgba(255,255,255,.36);filter:blur(2px);pointer-events:none}
+@media(min-width:1001px){
+ .top{top:12px}
+ .nav .btn{transition:transform .25s ease,box-shadow .25s ease}
+ .nav .btn:hover{transform:translateY(-3px)}
+}
+@media(max-width:650px){
+ body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+ .bottomnav{
+  bottom:calc(10px + env(safe-area-inset-bottom));left:10px;right:10px;
+  background:rgba(239,250,255,.76);border:1px solid rgba(255,255,255,.96);
+  box-shadow:0 18px 48px rgba(25,112,169,.20),inset 0 1px 0 #fff;
+  backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);
+ }
+ .bottomnav button{border-radius:15px;transition:all .28s cubic-bezier(.2,.8,.2,1)}
+ .bottomnav button.active{background:linear-gradient(145deg,rgba(210,243,255,.95),rgba(255,255,255,.8));box-shadow:0 6px 18px rgba(40,151,207,.14),inset 0 0 0 1px rgba(255,255,255,.95)}
+ .bottomnav button:active{transform:scale(.94)}
+ .heroart .orb{animation-duration:5s}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* VEXO navigation refresh: persistent full-glass segmented navigation */
+.bottomnav{display:flex!important;position:fixed;z-index:25;left:50%;right:auto;bottom:14px;transform:translateX(-50%);width:min(920px,calc(100vw - 28px));padding:9px;justify-content:space-between;align-items:center;gap:6px;border-radius:24px;background:rgba(235,249,255,.62)!important;border:1px solid rgba(255,255,255,.96)!important;box-shadow:0 20px 60px rgba(25,112,169,.22),inset 0 1px 0 rgba(255,255,255,.98)!important;backdrop-filter:blur(32px) saturate(205%)!important;-webkit-backdrop-filter:blur(32px) saturate(205%)!important}
+.bottomnav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 7px;border-radius:16px;background:rgba(255,255,255,.20);color:#52738d;border:1px solid transparent;font-size:11px;font-weight:800;transition:all .28s cubic-bezier(.2,.8,.2,1)}
+.bottomnav button b{font-size:19px;line-height:1.1}.bottomnav button:hover{background:rgba(255,255,255,.48);transform:translateY(-2px)}
+.bottomnav button.active{color:#0878d4;background:linear-gradient(145deg,rgba(194,237,255,.88),rgba(255,255,255,.76));border-color:rgba(255,255,255,.96);box-shadow:0 8px 22px rgba(40,151,207,.17),inset 0 1px 0 #fff}
+.home-action{width:100%;text-align:right;color:inherit;cursor:pointer}.home-action:hover{transform:translateY(-4px)}.topnav{display:flex;flex-wrap:wrap}body{padding-bottom:112px}.page:not(.active){display:none!important}.page.active{display:block}
+@media(max-width:760px){.topnav{display:none}.bottomnav{bottom:calc(9px + env(safe-area-inset-bottom));width:calc(100vw - 16px);gap:2px;padding:6px;border-radius:20px}.bottomnav button{padding:8px 2px;font-size:9px;border-radius:14px}.bottomnav button b{font-size:17px}.bottomnav button span{white-space:nowrap;letter-spacing:-.25px}body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}.cards{gap:9px}}
+@media(max-width:390px){.bottomnav button{font-size:8px}.bottomnav button b{font-size:16px}}
+
+/* VEXO BLUE GLASS — reference-inspired navigation and beginner dashboard */
+:root{--dock-height:76px;--ice-edge:rgba(255,255,255,.92);--ice-shadow:0 18px 48px rgba(13,103,206,.18)}
+html{scroll-behavior:smooth;scroll-padding-bottom:120px}
+body{padding-bottom:calc(var(--dock-height) + 52px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% -8%,rgba(55,153,255,.38),transparent 36%),radial-gradient(ellipse at 0 42%,rgba(170,224,255,.40),transparent 35%),radial-gradient(ellipse at 100% 70%,rgba(123,191,255,.28),transparent 32%),linear-gradient(145deg,#eaf5ff 0%,#dcecff 42%,#f7fbff 100%);background-attachment:fixed}
+.topnav{display:none!important}
+.site-header{position:relative;top:auto;margin:8px 0 18px;padding:12px 18px;background:rgba(255,255,255,.56);border:1px solid rgba(255,255,255,.92);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%)}
+.site-header .brand{gap:11px}.site-header .brand>div:last-child{display:flex;flex-direction:column;line-height:1}.brand-name{font-size:25px;font-weight:1000;letter-spacing:2px}.site-header .brand small{font-size:8px;letter-spacing:2.5px;color:#4b88c9;margin-top:5px}.header-account{border-radius:14px;background:rgba(255,255,255,.65)}
+.home-hub{padding:10px 0 20px}.home-branding{text-align:center;padding:16px 10px 24px}.home-logo{font-size:clamp(42px,8vw,76px);font-weight:1000;letter-spacing:5px;line-height:1;color:#f8fdff;-webkit-text-stroke:1px rgba(255,255,255,.9);text-shadow:0 2px 0 #7fc5ff,0 5px 0 #328fe7,0 10px 22px rgba(0,92,190,.43),0 0 36px rgba(22,147,255,.55)}.home-tagline{font-size:clamp(9px,1.4vw,13px);font-weight:900;letter-spacing:5px;color:#246eb7;margin-top:11px}.home-tagline i{font-style:normal;color:#62c5ff}.home-branding p{margin:14px 0 0;color:#557b9e;font-weight:700;font-size:14px}
+.home-tile-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:15px;max-width:1220px;margin:0 auto;padding:0 5px}.home-tile{min-width:0;min-height:164px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:15px 8px 12px;border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.68),rgba(215,237,255,.40));border:1px solid rgba(255,255,255,.98);box-shadow:0 14px 32px rgba(26,104,181,.12),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(87,169,235,.16);backdrop-filter:blur(24px) saturate(185%);-webkit-backdrop-filter:blur(24px) saturate(185%);color:#163d67;text-align:center;position:relative;overflow:hidden;isolation:isolate;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,border-color .28s ease}.home-tile::before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,rgba(255,255,255,.55),transparent 42%,rgba(89,177,255,.12));z-index:-1}.home-tile::after{content:"";position:absolute;left:-35%;top:-90%;width:45%;height:280%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.58),transparent);transform:rotate(25deg);transition:transform .7s ease;z-index:-1}.home-tile:hover{transform:translateY(-6px);border-color:#fff;box-shadow:0 22px 48px rgba(15,111,203,.22),0 0 26px rgba(104,196,255,.2),inset 0 1px 0 #fff}.home-tile:hover::after{transform:translateX(380%) rotate(25deg)}.home-tile:active{transform:scale(.97)}
+.tile-icon{width:82px;height:76px;display:grid;place-items:center;border-radius:22px;font-size:43px;line-height:1;background:linear-gradient(145deg,rgba(218,244,255,.95),rgba(112,189,255,.45));border:1px solid rgba(255,255,255,.98);box-shadow:0 9px 22px rgba(31,130,213,.20),inset 0 2px 0 rgba(255,255,255,.95),inset 0 -8px 15px rgba(37,130,222,.10);filter:drop-shadow(0 5px 5px rgba(0,87,177,.15));text-shadow:0 3px 8px rgba(0,92,180,.20)}.tile-icon svg{width:55px;height:55px;fill:rgba(37,149,239,.22);stroke:#f8fdff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 4px rgba(0,83,170,.45))}.tile-label{font-size:15px;font-weight:900;color:#183e69}.home-tile small{font-size:10px;color:#6b88a5;font-weight:600;line-height:1.35}.home-ads{max-width:1220px;margin-inline:auto!important}
+/* The page visibility rule must preserve grid and flex layouts on active sections. */
+.page{display:none!important}.page.active{display:block!important}.page.active.hero,.page.active.cards,.page.active.workspace{display:grid!important}.page.active.home-hub{display:block!important}
+/* One stable five-action bottom dock: no squeezing, overlaps or tiny tap targets. */
+.bottomnav{display:flex!important;position:fixed!important;z-index:500;left:50%!important;right:auto!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;transform:translateX(-50%);width:min(760px,calc(100vw - 28px));height:var(--dock-height);padding:8px 10px!important;gap:8px!important;justify-content:space-between;align-items:stretch;border-radius:24px!important;background:rgba(238,248,255,.68)!important;border:1px solid rgba(255,255,255,.98)!important;box-shadow:0 18px 48px rgba(22,91,157,.22),inset 0 1px 0 #fff!important;backdrop-filter:blur(30px) saturate(195%)!important;-webkit-backdrop-filter:blur(30px) saturate(195%)!important;overflow:hidden}
+.bottomnav button{flex:1 1 0!important;width:0;min-width:0!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px!important;margin:0;border-radius:16px!important;background:transparent!important;color:#587a9b!important;border:1px solid transparent!important;font-size:10px!important;font-weight:800;white-space:nowrap;line-height:1.1;transition:background .22s ease,transform .22s ease,color .22s ease,box-shadow .22s ease}.bottomnav button b{font-size:20px;line-height:1.05}.bottomnav button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis}.bottomnav button.active{background:linear-gradient(145deg,rgba(198,234,255,.96),rgba(255,255,255,.82))!important;color:#0876d4!important;border-color:rgba(255,255,255,.98)!important;box-shadow:0 7px 18px rgba(30,124,199,.16),inset 0 1px 0 #fff}.bottomnav button:active{transform:scale(.94)}
+/* Auth modal now sits above the navigation and remains usable on short screens. */
+.modalback{z-index:1000!important;padding:14px;padding-bottom:calc(14px + env(safe-area-inset-bottom));overflow-y:auto;place-items:center}.modal{max-height:min(88dvh,760px);overflow-y:auto}.toast{z-index:1100!important;bottom:calc(var(--dock-height) + 30px + env(safe-area-inset-bottom))!important;left:50%;transform:translateX(-50%);max-width:min(92vw,460px);text-align:center}.auth-card{width:min(440px,100%);padding:22px;border-radius:26px;background:rgba(249,253,255,.90)!important;border:1px solid rgba(255,255,255,.98)!important;box-shadow:0 28px 90px rgba(11,70,126,.28)!important}.auth-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}.auth-mark{width:45px;height:45px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#9ce8ff,#168cf0);color:white;font-weight:1000;font-size:25px;box-shadow:0 8px 22px rgba(22,140,240,.3),inset 0 1px 0 #fff}.auth-close{width:38px;height:38px;padding:0;border-radius:50%}.auth-card h2{margin:8px 0 3px;font-size:24px}.auth-card>label,.auth-card #authRegisterFields label{display:block;font-size:12px;font-weight:800;color:#315d83;margin:12px 0 5px}.auth-card .field{margin:0 0 5px;background:rgba(255,255,255,.88)}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:15px;background:rgba(218,239,255,.72);margin:16px 0}.auth-tabs button{padding:10px 8px;border-radius:11px;background:transparent;color:#547a9c;font-size:13px;font-weight:800}.auth-tabs button.active{background:rgba(255,255,255,.94);color:#0878d4;box-shadow:0 4px 14px rgba(32,112,178,.12)}.password-wrap{position:relative}.password-wrap .field{padding-left:70px}.password-toggle{position:absolute;left:8px;top:50%;transform:translateY(-50%);background:rgba(220,241,255,.9);color:#1977bd;border-radius:9px;padding:6px 9px;font-size:11px;font-weight:800}.auth-note{margin:12px 0;padding:11px 12px;border-radius:13px;background:rgba(223,243,255,.76);border:1px solid rgba(255,255,255,.95);font-size:11px;line-height:1.9;color:#3b678d}.auth-note.warning{background:rgba(255,246,218,.82);color:#8b6210;border-color:rgba(255,224,157,.7)}.auth-note.error{background:rgba(255,235,237,.85);color:#a63d4d;border-color:rgba(255,255,255,.9)}.auth-submit{width:100%;padding:13px;margin-top:4px;border-radius:14px}.auth-logout{width:100%;margin-top:8px}.auth-footnote{font-size:10px;line-height:1.8;text-align:center;color:#7892a9;margin:13px 0 0}.help-card{width:min(500px,100%);border-radius:25px}.help-card ol{padding-right:22px;line-height:2.1}.help-card li{padding:5px 0;color:#426889}.help-card li b{color:#174c7b}
+@media(max-width:1100px){.home-tile-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.home-tile{min-height:150px}}
+@media(max-width:700px){body{padding-bottom:calc(82px + 34px + env(safe-area-inset-bottom))}.wrap{padding:10px}.site-header{padding:10px 13px}.home-branding{padding:12px 5px 18px}.home-tile-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding:0 1px}.home-tile{min-height:132px;padding:10px 5px;border-radius:21px;gap:6px}.tile-icon{width:64px;height:60px;border-radius:18px;font-size:34px}.tile-label{font-size:12px}.home-tile small{font-size:9px}.bottomnav{width:calc(100vw - 18px)!important;height:70px;bottom:calc(7px + env(safe-area-inset-bottom))!important;padding:6px!important;gap:3px!important;border-radius:21px!important}.bottomnav button{font-size:9px!important;border-radius:14px!important}.bottomnav button b{font-size:18px}.auth-card{padding:18px}.modalback{place-items:center}}
+@media(max-width:380px){.home-tile-grid{gap:7px}.home-tile{min-height:122px}.tile-icon{width:57px;height:54px;font-size:30px}.tile-label{font-size:11px}.home-tile small{font-size:8px}.bottomnav button{font-size:8px!important}.bottomnav button b{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.home-tile,.bottomnav button{transition:none!important}}
+
+
+/* VEXO PREMIUM POLISH v2 — CSS-only refinement; functionality and markup unchanged */
+:root{
+  --vexo-accent:#087fe8;
+  --vexo-cyan:#46cfff;
+  --vexo-deep:#102d4d;
+  --vexo-border:rgba(255,255,255,.82);
+  --vexo-elevation:0 24px 70px rgba(16,93,158,.14);
+}
+*{ -webkit-tap-highlight-color:transparent; }
+::selection{background:rgba(60,181,255,.25);color:#103b62}
+body{
+  color:var(--vexo-deep);
+  background-image:
+    radial-gradient(ellipse at 50% -12%,rgba(65,174,255,.32),transparent 38%),
+    radial-gradient(ellipse at 4% 34%,rgba(153,224,255,.27),transparent 32%),
+    radial-gradient(ellipse at 100% 58%,rgba(119,183,255,.22),transparent 34%),
+    linear-gradient(145deg,#f7fcff 0%,#e8f5ff 48%,#f8fbff 100%);
+}
+button,.btn{ -webkit-appearance:none; appearance:none; }
+button:focus-visible,.btn:focus-visible,.field:focus-visible,
+a:focus-visible,.fileitem:focus-visible{
+  outline:3px solid rgba(30,151,240,.42);
+  outline-offset:3px;
+}
+a{color:var(--vexo-accent);text-decoration:none}
+hr{border:0;border-top:1px solid rgba(155,204,235,.35)}
+.glass,.panel,.market-card,.market-banner,.feature,.stat,.item,.ad,.modal,.top{
+  border-color:var(--vexo-border);
+  box-shadow:var(--vexo-elevation),inset 0 1px 0 rgba(255,255,255,.96);
+}
+.hero{
+  position:relative;
+  border-radius:30px;
+  background:linear-gradient(118deg,rgba(255,255,255,.72),rgba(224,245,255,.55));
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 26px 75px rgba(24,113,179,.13),inset 0 1px 0 #fff;
+}
+.hero:before{
+  content:"";position:absolute;inset:0 auto 0 0;width:4px;border-radius:30px 0 0 30px;
+  background:linear-gradient(180deg,#7ce5ff,#168cf0);opacity:.85;
+}
+.hero h1{letter-spacing:-1.2px;text-wrap:balance}
+.hero p{line-height:2}
+.heroart{position:relative;overflow:hidden}
+.heroart:after{
+  content:"";position:absolute;width:190px;height:190px;border-radius:50%;
+  right:-65px;bottom:-120px;background:rgba(255,255,255,.4);filter:blur(3px);
+}
+.orb{filter:saturate(1.08)}
+.sectionhead{margin-top:30px}
+.sectionhead h2{letter-spacing:-.35px}
+.feature,.stat,.market-card,.item{
+  border-radius:20px;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,border-color .28s ease;
+}
+.feature:hover,.stat:hover,.market-card:hover,.item:hover{
+  transform:translateY(-4px);
+  border-color:rgba(115,205,255,.72);
+  box-shadow:0 25px 55px rgba(22,120,190,.16),0 0 0 1px rgba(255,255,255,.7) inset;
+}
+.ico,.tile-icon{
+  box-shadow:0 8px 20px rgba(37,139,203,.10),inset 0 1px 0 rgba(255,255,255,.8);
+}
+.btn{font-weight:800;letter-spacing:-.15px}
+.btn.primary{background:linear-gradient(115deg,#0877df 0%,#159ff4 52%,#59d6ff 100%)}
+.btn.danger{border:1px solid rgba(255,190,195,.8)}
+.field,.editor,.preview{border-radius:15px}
+.field{min-height:44px}
+.field::placeholder{color:#8aa2b7}
+.editor{line-height:1.75}
+.preview{overflow:hidden}
+.market-banner{border-radius:25px}
+.market-price{font-variant-numeric:tabular-nums}
+.tag{font-weight:800;letter-spacing:.1px}
+.tablewrap{border-radius:16px}
+table{border-radius:16px;overflow:hidden}
+th{font-weight:900;color:#315d80;background:rgba(224,243,255,.7)}
+td,th{padding:12px 13px}
+.modalback{padding:18px}
+.modal{border-radius:25px}
+.toast{border-radius:15px}
+.bottomnav{isolation:isolate}
+.bottomnav button{white-space:normal;line-height:1.35}
+.bottomnav button.active{box-shadow:0 9px 24px rgba(25,133,204,.18),inset 0 1px 0 #fff}
+@media(min-width:1000px){
+  .wrap{padding-top:24px}
+  .home-tile-grid{gap:17px}
+  .home-tile{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease}
+  .home-tile:hover{transform:translateY(-5px)}
+}
+@media(max-width:700px){
+  .hero{border-radius:24px}
+  .hero h1{letter-spacing:-.6px}
+  .sectionhead{margin-top:24px}
+  .feature,.stat,.market-card,.item{border-radius:17px}
+  .bottomnav{box-shadow:0 18px 55px rgba(16,91,150,.22),inset 0 1px 0 #fff!important}
+}
+@media(hover:none){
+  .glass:hover,.market-card:hover,.feature:hover,.stat:hover,.item:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* VEXO usability fixes: separate ad center, full-width mobile dock, friendly support */
+.vexo-support-footer{margin:34px auto 120px;padding:18px 14px;max-width:900px;text-align:center;display:flex;flex-direction:column;gap:8px;border:1px solid rgba(255,255,255,.9);border-radius:20px;background:rgba(255,255,255,.48);box-shadow:0 10px 28px rgba(20,105,170,.08);color:#52738d}
+.vexo-support-footer a{color:#0878d4;font-weight:850;text-decoration:none;overflow-wrap:anywhere}
+.vexo-support-footer small{font-size:11px;opacity:.75}
+.bottomnav{box-sizing:border-box;max-width:calc(100vw - 20px);width:920px;left:50%;right:auto;transform:translateX(-50%);overflow:hidden}
+.bottomnav button{box-sizing:border-box;flex:1 1 0;min-width:0;padding-left:2px!important;padding-right:2px!important;white-space:nowrap}
+.bottomnav button span{font-size:clamp(8px,2.25vw,11px);white-space:nowrap}
+@media(max-width:420px){.bottomnav{width:calc(100vw - 12px);left:50%;right:auto;gap:1px;padding:5px}.bottomnav button{padding:7px 0!important}.bottomnav button span{font-size:8px;letter-spacing:-.4px}.bottomnav button b{font-size:15px}}
+.pagehead{scroll-margin-top:18px}
+
+/* FINAL MOBILE DOCK FIX: grid layout prevents the six tabs from sliding or being clipped */
+.bottomnav{box-sizing:border-box!important;position:fixed!important;z-index:9999!important;left:50%!important;right:auto!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important;transform:translateX(-50%)!important;width:min(760px,calc(100vw - 20px))!important;height:auto!important;min-height:68px!important;padding:6px!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;align-items:stretch!important;justify-content:stretch!important;gap:4px!important;overflow:visible!important;direction:rtl!important}
+.bottomnav button{box-sizing:border-box!important;width:100%!important;min-width:0!important;min-height:54px!important;flex:none!important;margin:0!important;padding:6px 1px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;overflow:visible!important;white-space:normal!important;text-align:center!important;line-height:1.15!important}
+.bottomnav button b{display:block!important;flex:none!important;font-size:19px!important;line-height:1!important}
+.bottomnav button span{display:block!important;width:100%!important;max-width:100%!important;overflow:visible!important;white-space:normal!important;overflow-wrap:anywhere!important;text-overflow:clip!important;text-align:center!important;font-size:clamp(8px,2.4vw,10px)!important;line-height:1.2!important;letter-spacing:0!important}
+@media(max-width:390px){.bottomnav{width:calc(100vw - 12px)!important;gap:2px!important;padding:5px!important}.bottomnav button{min-height:52px!important;padding:5px 0!important}.bottomnav button b{font-size:17px!important}.bottomnav button span{font-size:8px!important}}
+@media(min-width:761px){.bottomnav{bottom:14px!important}}
+
+</style><style>
+
+/* VEXO ULTRA PREMIUM — loading experience, landing hero, floating cards, fixed mobile nav */
+:root{
+ --vexo-ink:#102d4d;--vexo-blue:#087fe8;--vexo-cyan:#54d8ff;
+ --vexo-glow:0 24px 70px rgba(13,105,177,.16);
+}
+html{scroll-behavior:smooth}
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))!important}
+.home-hub{position:relative;isolation:isolate;padding-top:10px}
+.home-hub:before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;top:0;left:50%;transform:translateX(-50%);
+ width:min(1050px,100%);height:560px;border-radius:50%;
+ background:radial-gradient(ellipse,rgba(86,190,255,.22),rgba(174,226,255,.10) 42%,transparent 72%);
+ filter:blur(16px)
+}
+.home-branding{padding-top:22px!important;padding-bottom:15px!important}
+.home-logo{
+ font-size:clamp(54px,10vw,94px)!important;letter-spacing:8px!important;
+ background:linear-gradient(180deg,#fff 8%,#dff6ff 35%,#69caff 65%,#0878df 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ -webkit-text-stroke:0!important;
+ filter:drop-shadow(0 10px 18px rgba(0,104,197,.24));
+}
+.home-tagline{letter-spacing:6px!important}
+.home-showcase{
+ position:relative;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;
+ gap:24px;max-width:1180px;min-height:270px;margin:12px auto 28px;padding:34px 40px;
+ overflow:hidden;border-radius:34px;border:1px solid rgba(255,255,255,.92);
+ background:linear-gradient(115deg,rgba(255,255,255,.88),rgba(226,246,255,.76) 54%,rgba(177,224,255,.68));
+ box-shadow:0 28px 80px rgba(20,113,183,.17),inset 0 1px 0 #fff;
+ backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);
+}
+.home-showcase:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:linear-gradient(#8cecff,#1689ec);border-radius:34px 0 0 34px}
+.home-showcase:after{content:"";position:absolute;width:360px;height:360px;right:22%;top:-260px;border-radius:50%;background:rgba(255,255,255,.5);filter:blur(8px);pointer-events:none}
+.showcase-copy{position:relative;z-index:2;text-align:right}
+.showcase-kicker{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border-radius:30px;background:rgba(255,255,255,.68);border:1px solid #fff;color:#2678b6;font-size:11px;font-weight:900;letter-spacing:.2px}
+.showcase-kicker i{width:7px;height:7px;border-radius:50%;background:#20c5a0;box-shadow:0 0 0 5px rgba(32,197,160,.12)}
+.showcase-copy h1{font-size:clamp(25px,3.6vw,43px);line-height:1.4;margin:16px 0 8px;color:#123b60;font-weight:1000;letter-spacing:-1px}
+.showcase-copy h1 em{font-style:normal;color:#0789e9;text-shadow:0 8px 24px rgba(8,137,233,.16)}
+.showcase-copy p{margin:0;color:#63829b;font-size:14px;line-height:2;font-weight:650}
+.showcase-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.showcase-actions button{border:0;border-radius:14px;padding:12px 19px;font:inherit;font-size:13px;font-weight:900;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.showcase-actions button:hover{transform:translateY(-3px)}
+.showcase-primary{color:#fff;background:linear-gradient(115deg,#0877df,#149df0 60%,#55d5ff);box-shadow:0 12px 26px rgba(8,127,232,.28),inset 0 1px 0 rgba(255,255,255,.4)}
+.showcase-primary b{margin-right:8px;font-size:17px}
+.showcase-secondary{color:#2877ac;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.95)!important;box-shadow:0 8px 20px rgba(33,119,174,.08)}
+.showcase-visual{position:relative;min-height:210px;display:grid;place-items:center;perspective:900px}
+.showcase-orbit{position:absolute;border:1px solid rgba(46,160,230,.22);border-radius:50%;transform:rotate(-18deg)}
+.orbit-one{width:270px;height:160px}.orbit-two{width:220px;height:230px;transform:rotate(55deg)}
+.showcase-glass-card{position:relative;width:min(250px,80%);height:176px;padding:13px;border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(197,235,255,.62));border:1px solid rgba(255,255,255,.96);box-shadow:0 25px 55px rgba(13,100,166,.2),inset 0 1px 0 #fff;transform:rotateY(-13deg) rotateX(7deg);animation:showcaseFloat 5s ease-in-out infinite}
+.showcase-card-top{display:flex;align-items:center;gap:5px;color:#75a6c8;font-size:8px}
+.showcase-card-top>span{width:6px;height:6px;border-radius:50%;background:#79cfff}
+.showcase-card-top b{margin-right:auto;letter-spacing:2px;color:#4b88b7}
+.showcase-card-mark{display:grid;place-items:center;width:75px;height:75px;margin:13px auto 8px;border-radius:22px;color:#fff;font-size:48px;font-weight:1000;background:linear-gradient(145deg,#8eeaff,#1686e9 70%,#075dbd);box-shadow:0 13px 25px rgba(8,125,218,.28),inset 0 1px 0 rgba(255,255,255,.6);text-shadow:0 3px 8px #075dbd}
+.showcase-card-lines{display:flex;justify-content:center;gap:5px}.showcase-card-lines i{height:4px;width:28px;border-radius:8px;background:#9bdcff}.showcase-card-lines i:first-child{width:44px;background:#299ce9}
+.showcase-card-chip{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#5d95bb;font-size:7px;font-weight:1000;letter-spacing:2px}
+.showcase-float{position:absolute;z-index:3;padding:9px 13px;border-radius:12px;background:rgba(255,255,255,.82);border:1px solid #fff;box-shadow:0 12px 28px rgba(20,111,178,.15);color:#1389d9;font-weight:1000;animation:showcaseFloat 4s ease-in-out infinite}
+.showcase-float span{font-size:8px;letter-spacing:1px;color:#5887a9}.float-a{top:12px;right:8%}.float-b{bottom:13px;left:5%;animation-delay:-2s}
+@keyframes showcaseFloat{0%,100%{transform:translateY(0) rotateY(-13deg) rotateX(7deg)}50%{transform:translateY(-9px) rotateY(-9deg) rotateX(5deg)}}
+.home-tile-grid{gap:17px!important}
+.home-tile{
+ min-height:174px!important;border-radius:25px!important;
+ box-shadow:0 16px 36px rgba(24,111,180,.13),inset 0 1px 0 #fff!important;
+}
+.home-tile:active{transform:scale(.975)}
+.home-tile .tile-icon{width:58px!important;height:58px!important;border-radius:19px!important;background:linear-gradient(145deg,#fff,#d8f1ff)!important;box-shadow:0 12px 24px rgba(22,126,194,.15),inset 0 1px 0 #fff!important}
+.home-tile .tile-label{font-size:15px!important;font-weight:950!important}
+.home-ads{margin-top:26px!important}
+.bottomnav{
+ position:fixed!important;z-index:999!important;left:50%!important;right:auto!important;
+ bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;
+ transform:translateX(-50%);width:min(620px,calc(100% - 24px))!important;
+ min-height:66px;padding:7px!important;display:flex!important;align-items:stretch!important;
+ gap:5px!important;border-radius:22px!important;
+ background:rgba(248,253,255,.88)!important;border:1px solid rgba(255,255,255,.98)!important;
+ box-shadow:0 18px 55px rgba(13,83,139,.25),inset 0 1px 0 #fff!important;
+ backdrop-filter:blur(26px) saturate(180%)!important;-webkit-backdrop-filter:blur(26px) saturate(180%)!important;
+}
+.bottomnav button{
+ flex:1 1 0!important;min-width:0!important;min-height:50px!important;padding:7px 3px!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:3px!important;border:1px solid transparent!important;border-radius:15px!important;
+ background:transparent!important;color:#64839b!important;font-size:10px!important;font-weight:850!important;
+}
+.bottomnav button b{font-size:20px!important;line-height:1.1!important;font-weight:700!important}
+.bottomnav button span{display:block!important;white-space:nowrap!important;font-size:10px!important;line-height:1.2!important}
+.bottomnav button.active{
+ color:#087fe8!important;background:linear-gradient(145deg,#e7f7ff,#d6efff)!important;
+ border-color:rgba(255,255,255,.95)!important;box-shadow:0 7px 18px rgba(20,129,201,.15),inset 0 1px 0 #fff!important;
+}
+.vexo-loader{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 35%,#e5f7ff,#b9e5ff 55%,#f8fcff);transition:opacity .55s ease,visibility .55s ease}
+.vexo-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.vexo-loader-core{width:min(310px,80vw);padding:35px 25px;text-align:center;border-radius:30px;background:rgba(255,255,255,.48);border:1px solid rgba(255,255,255,.9);box-shadow:0 25px 80px rgba(20,111,178,.17),inset 0 1px 0 #fff;backdrop-filter:blur(25px)}
+.vexo-loader-logo{font-size:74px;line-height:1;font-weight:1000;letter-spacing:-5px;color:#087fe8;text-shadow:0 9px 24px rgba(8,127,232,.2)}
+.vexo-loader-logo span{color:#65d9ff}
+.vexo-loader-name{margin-top:7px;font-size:13px;font-weight:1000;letter-spacing:7px;color:#215b88}
+.vexo-loader-caption{margin-top:5px;font-size:8px;font-weight:900;letter-spacing:3px;color:#70a2c2}
+.vexo-loader-track{height:4px;margin:25px 0 14px;border-radius:10px;background:rgba(44,144,206,.13);overflow:hidden}
+.vexo-loader-track i{display:block;width:40%;height:100%;border-radius:10px;background:linear-gradient(90deg,#1386e8,#65ddff);animation:loaderSweep 1.15s ease-in-out infinite}
+.vexo-loader-core small{color:#6e91aa;font-size:10px;font-weight:700}
+@keyframes loaderSweep{0%{transform:translateX(160%)}100%{transform:translateX(-260%)}}
+@media(max-width:760px){
+ .home-showcase{grid-template-columns:1fr;gap:0;min-height:unset;margin:8px 0 22px;padding:25px 21px 14px;border-radius:26px}
+ .showcase-copy h1{font-size:27px}
+ .showcase-visual{min-height:175px;margin-top:3px}
+ .showcase-glass-card{height:145px;width:205px}
+ .showcase-card-mark{width:58px;height:58px;font-size:38px;margin:9px auto 5px}
+ .showcase-orbit.orbit-one{width:220px;height:130px}
+ .home-tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;padding:0!important}
+ .home-tile{min-height:145px!important;padding:12px 7px!important;border-radius:21px!important}
+ .home-logo{letter-spacing:5px!important}
+ .bottomnav{width:calc(100% - 18px)!important;bottom:calc(7px + env(safe-area-inset-bottom,0px))!important;min-height:64px}
+ .bottomnav button{padding:6px 1px!important}
+ .bottomnav button span{font-size:9px!important}
+ body{padding-bottom:calc(94px + env(safe-area-inset-bottom,0px))!important}
+}
+@media(max-width:360px){
+ .bottomnav{gap:2px!important;padding:5px!important}
+ .bottomnav button b{font-size:18px!important}
+ .bottomnav button span{font-size:8px!important}
+ .showcase-actions button{padding:11px 13px;font-size:12px}
+}
+@media(hover:none){.home-tile:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){
+ .showcase-glass-card,.showcase-float,.vexo-loader-track i{animation:none!important}
+}
+
+</style>
+</head><body>
+
+<div id="vexoLoader" class="vexo-loader" role="status" aria-live="polite">
+  <div class="vexo-loader-core">
+    <div class="vexo-loader-logo">V<span>.</span></div>
+    <div class="vexo-loader-name">VEXO</div>
+    <div class="vexo-loader-caption">BUILD · SHARE · GROW</div>
+    <div class="vexo-loader-track"><i></i></div>
+    <small>در حال آماده‌سازی فضای کاری شما…</small>
+  </div>
+</div>
+<main class="wrap" id="app">
+<header class="top glass site-header"><div class="brand"><div class="logo">V</div><div><span class="brand-name">VEXO</span><small>BUILD • SHARE • GROW</small></div></div><button class="btn header-account" onclick="setPage('account')">حساب من <span aria-hidden="true">↗</span></button></header>
+<section class="home-hub page active" data-page="home">
+  <div class="home-branding"><div class="home-logo">VEXO</div>
+
+  <div class="home-showcase">
+    <div class="showcase-copy">
+      <span class="showcase-kicker"><i></i> فضای حرفه‌ای ساخت وب</span>
+      <h1>ایده‌ات رو به <em>واقعیت</em> تبدیل کن.</h1>
+      <p>همه ابزارهای ساخت، مدیریت و انتشار سایت؛ یک‌جا در VEXO.</p>
+      <div class="showcase-actions">
+        <button class="showcase-primary" onclick="quickStart()">شروع ساخت سایت <b>←</b></button>
+        <button class="showcase-secondary" onclick="openTemplates()">دیدن قالب‌ها</button>
+      </div>
+    </div>
+    <div class="showcase-visual" aria-hidden="true">
+      <div class="showcase-orbit orbit-one"></div><div class="showcase-orbit orbit-two"></div>
+      <div class="showcase-glass-card"><div class="showcase-card-top"><span></span><span></span><span></span><b>VEXO STUDIO</b></div><div class="showcase-card-mark">V</div><div class="showcase-card-lines"><i></i><i></i><i></i></div><div class="showcase-card-chip">YOUR NEXT BIG IDEA</div></div>
+      <div class="showcase-float float-a">✦ <span>CREATE</span></div><div class="showcase-float float-b">↗ <span>GROW</span></div>
+    </div>
+  </div>
+<div class="home-tagline">BUILD <i>•</i> SHARE <i>•</i> GROW</div><p>از اینجا شروع کن؛ هر بخشی رو خواستی باز کن.</p></div>
+  <div class="home-tile-grid" aria-label="بخش‌های VEXO">
+    <button class="home-tile" onclick="setPage('projects')"><span class="tile-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 14a5 5 0 0 1 5-5h10l5 5h13a5 5 0 0 1 5 5v17a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z"/><path d="M5 20h38"/></svg></span><span class="tile-label">پروژه‌ها</span><small>ساخت و ویرایش سایت</small></button>
+    <button class="home-tile" onclick="setPage('database')"><span class="tile-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="10" rx="16" ry="6"/><path d="M8 10v10c0 3 7 6 16 6s16-3 16-6V10M8 20v10c0 3 7 6 16 6s16-3 16-6V20M8 30v8c0 3 7 5 16 5s16-2 16-5v-8"/></svg></span><span class="tile-label">دیتابیس</span><small>اطلاعات سایت‌ها</small></button>
+    <button class="home-tile" onclick="setPage('market')"><span class="tile-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 17h32l-3 25H11z"/><path d="M17 18v-5a7 7 0 0 1 14 0v5"/></svg></span><span class="tile-label">فروشگاه</span><small>قالب‌های آماده</small></button>
+    <button class="home-tile" onclick="setPage('ads')"><span class="tile-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 19h8l22-9v28l-22-9H5z"/><path d="m13 29 4 12h9l-5-14M40 17l4-4M40 28l4 4"/></svg></span><span class="tile-label">تبلیغات</span><small>معرفی کسب‌وکارت</small></button>
+    <button class="home-tile" onclick="setPage('vip')"><span class="tile-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m5 15 10 8 9-15 9 15 10-8-5 25H10z"/><path d="M10 34h28"/></svg></span><span class="tile-label">عضویت VIP</span><small>مشاهده وضعیت اشتراک</small></button>
+    <button class="home-tile" onclick="setPage('account')"><span class="tile-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="9"/><path d="M7 42a17 17 0 0 1 34 0z"/></svg></span><span class="tile-label">حساب من</span><small>ورود و ثبت‌نام</small></button>
+    <button class="home-tile" onclick="setPage('dashboard')"><span class="tile-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 41V25h9v16M20 41V14h9v27M33 41V6h9v35M5 42h40"/></svg></span><span class="tile-label">داشبورد</span><small>خلاصه فعالیت‌ها</small></button>
+    <button class="home-tile" onclick="openTemplates()"><span class="tile-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 4 4.5 13.5L42 22l-13.5 4.5L24 40l-4.5-13.5L6 22l13.5-4.5zM39 4l1.5 4.5L45 10l-4.5 1.5L39 16l-1.5-4.5L33 10l4.5-1.5z"/></svg></span><span class="tile-label">قالب‌های آماده</span><small>شروع با یک طرح آماده</small></button>
+    <button class="home-tile" onclick="quickStart()"><span class="tile-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M27 8c6-4 12-4 15-3 1 3 1 9-3 15L25 34 14 23z"/><path d="m14 23-8 2-2 8 11-2M25 34l-2 8-8 2 2-11"/><circle cx="31" cy="16" r="4"/><path d="M12 36c-3 1-5 4-5 7 4 0 7-2 8-5"/></svg></span><span class="tile-label">شروع سریع</span><small>ساخت اولین سایت</small></button>
+    <button class="home-tile" onclick="showHelp()"><span class="tile-icon"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 9h34v25H22l-11 8v-8H7z"/><path d="M16 21h.1M24 21h.1M32 21h.1"/></svg></span><span class="tile-label">راهنما</span><small>چطور با VEXO کار کنم؟</small></button>
+  </div>
+  <div id="marketHomeAds" class="market-grid home-ads" style="margin:20px 0"></div>
+</section>
+<section id="dashboard" class="page" data-page="dashboard"><div class="pagehead"><div><h2>داشبورد من</h2><p class="muted">خلاصه وضعیت پروژه‌ها و حساب شما</p></div><span id="userLabel" class="muted">مهمان</span></div><div class="stats"><div class="glass stat">پروژه‌ها<strong id="projectCount">۰</strong></div><div class="glass stat">سایت‌های منتشرشده<strong id="publishedCount">۰</strong></div><div class="glass stat">وضعیت اشتراک<strong id="vipState">FREE</strong></div><div class="glass stat">دیتابیس‌ها<strong id="dbCount">۰</strong></div></div><div class="glass panel" style="margin-top:16px"><h3>شروع سریع</h3><p class="muted">برای ساخت سایت یا مدیریت اطلاعاتت، یکی از بخش‌های منوی پایین را انتخاب کن.</p><div class="row"><button class="btn primary" onclick="setPage('projects')">ساخت سایت</button><button class="btn" onclick="setPage('market')">مشاهده فروشگاه</button></div></div></section>
+
+<div class="sectionhead page" data-page="projects" id="workspace"><h2>محیط کار</h2><div class="row"><input id="projectName" class="field" style="width:180px" value="پروژه جدید"><button class="btn primary" id="saveBtn" onclick="saveProject()">ذخیره تغییرات</button></div></div>
+<div id="marketProjectAds" class="market-grid" style="margin:12px 0"></div><section class="workspace page" data-page="projects"><aside class="panel glass"><h3>فایل‌های پروژه</h3><div class="row"><button class="btn" onclick="newFile()">+ فایل</button><button class="btn" onclick="$('#fileInput').click()">آپلود</button></div><div class="filelist" id="fileList"></div><hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div class="row"><button class="btn" onclick="renameFile()">تغییرنام</button><button class="btn danger" onclick="deleteFile()">حذف</button></div><button class="btn" style="width:100%;margin-top:8px" onclick="downloadZip()">دریافت ZIP</button><button class="btn primary" style="width:100%;margin-top:8px" onclick="publishSite()">انتشار سایت</button><p class="muted">انتشار از یک آدرس ثابت GitHub Pages انجام می‌شود.</p><div id="publishInfo" class="muted"></div></aside>
+<main class="panel glass"><div class="row" style="justify-content:space-between"><h3 id="activeFile">index.html</h3><button class="btn" onclick="updatePreview()">پیش‌نمایش</button></div><textarea class="editor" id="codeEditor" spellcheck="false"></textarea><p class="muted">ذخیره محلی هنگام تایپ؛ ذخیره ابری با دکمه ذخیره تغییرات.</p></main><section class="panel glass previewpanel"><div class="row" style="justify-content:space-between"><h3>پیش‌نمایش</h3><span class="tag">Sandbox</span></div><iframe class="preview" id="preview" sandbox="allow-scripts allow-forms allow-modals"></iframe></section></section>
+<section id="database" data-page="database" class="glass panel page" style="margin-top:22px"><div class="sectionhead"><h2>VEXO DATABASE</h2><span class="tag">رایگان برای همه</span></div><p class="muted">دیتابیس منطقی هر پروژه با سیاست‌های RLS از سایر کاربران جداست.</p><div class="dbgrid"><aside><input id="dbName" class="field" placeholder="نام دیتابیس" value="دیتابیس من"><button class="btn primary" style="width:100%;margin-top:7px" onclick="createDatabase()">ساخت دیتابیس</button><div id="dbList" class="items" style="margin-top:10px"></div><hr style="border:0;border-top:1px solid var(--line)"><input id="tableName" class="field" placeholder="نام جدول انگلیسی"><button class="btn" style="width:100%" onclick="createTable()">ساخت جدول</button><div id="tableList" class="items"></div></aside><div><div class="row"><h3 id="tableHeading">جدول انتخاب نشده</h3><button class="btn" onclick="addColumn()">افزودن ستون</button><button class="btn" onclick="addRecord()">افزودن رکورد</button><button class="btn" onclick="exportRecords('json')">JSON</button><button class="btn" onclick="exportRecords('csv')">CSV</button></div><div class="tablewrap" id="recordsView"><p class="muted">ابتدا دیتابیس و جدول را انتخاب کن.</p></div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>SQL Editor — دستورات مجاز</h3><p class="muted">این ویرایشگر SQL کامل PostgreSQL نیست. فقط دستورات محدود CREATE TABLE، SELECT * FROM، DROP TABLE و ALTER TABLE ADD COLUMN به عملیات امن تبدیل می‌شوند؛ اجرای SQL خام یا مدیریتی غیرفعال است.</p><textarea id="sqlInput" class="editor" style="height:130px" dir="ltr" placeholder="CREATE TABLE contacts (name TEXT, age NUMBER);
+SELECT * FROM contacts;"></textarea><div class="row"><button class="btn primary" onclick="runSafeSQL()">اجرای دستور مجاز</button><span id="sqlResult" class="muted"></span></div></div></div></section>
+<section id="adBox" class="ad hide"><div><b id="adTitle"></b><div id="adText" class="muted"></div></div><a id="adLink" class="btn primary" target="_blank" rel="noopener">مشاهده</a></section><footer class="muted" style="text-align:center;padding:26px">VEXO © <span id="year"></span> — CREATE. CODE. PUBLISH.</footer></main>
+<section id="vipPage" data-page="vip" class="page glass panel" style="margin-top:22px"><div class="pagehead"><h2>VEXO VIP</h2><span class="tag" id="vipPageState">FREE</span></div><div class="market-banner"><h2>تجربه ساخت حرفه‌ای‌تر</h2><p>وضعیت اشتراک و امکانات فعال حساب خود را مشاهده کن. فعال‌سازی اشتراک فعلاً از طریق مدیریت انجام می‌شود.</p><div class="market-price" id="vipExpiry">بدون اشتراک فعال</div></div></section>
+<section id="marketPage" data-page="market" class="page" style="margin-top:18px">
+<div class="market-banner"><span class="tag">VEXO MARKET</span><h1 style="margin:8px 0;color:#0878d4">CREATE. CUSTOMIZE. LAUNCH.</h1><p>قالبی که دوست داری انتخاب کن، تغییرش بده و سایت خودت رو بساز.</p></div>
+<div class="pagehead" id="marketTemplates"><h2>قالب‌های آماده</h2><span class="muted">یه طرح انتخاب کن و متن و عکس‌هاش رو به سلیقه خودت عوض کن.</span></div>
+<div class="market-grid">
+<div class="market-card"><span class="tag">PORTFOLIO</span><h3>قالب شخصی و نمونه‌کار</h3><p class="muted">برای معرفی خودت و نمایش کارهات.</p><button class="btn" onclick="useMarketTemplate('portfolio')">استفاده از قالب</button></div>
+<div class="market-card"><span class="tag">BUSINESS</span><h3>قالب کسب‌وکار</h3><p class="muted">برای معرفی خدمات و راه‌های ارتباطی کسب‌وکارت.</p><button class="btn" onclick="useMarketTemplate('business')">استفاده از قالب</button></div>
+<div class="market-card"><span class="tag">PRODUCT</span><h3>قالب معرفی محصول</h3><p class="muted">برای معرفی محصول یا سرویس خودت.</p><button class="btn" onclick="useMarketTemplate('product')">استفاده از قالب</button></div>
+</div></section><section id="adsPage" data-page="ads" class="page" style="margin-top:18px">
+<div class="market-banner"><span class="tag">VEXO ADS</span><h1 style="margin:8px 0;color:#0878d4">PROMOTE. REACH. GROW.</h1><p>اینجا می‌تونی جایگاه تبلیغاتی ببینی و برای معرفی کارت سفارش ثبت کنی.</p><button class="btn primary" onclick="document.getElementById('marketOrder').scrollIntoView({behavior:'smooth',block:'start'})">ثبت سفارش تبلیغ</button></div>
+<div class="pagehead"><h2>جایگاه‌های تبلیغاتی</h2><span class="muted">قیمت و ظرفیت هر جایگاه رو اینجا ببین.</span></div><div id="marketSlots" class="market-grid"></div>
+<div class="pagehead"><h2>تبلیغات ویژه</h2></div><div id="marketFeatured" class="market-grid"></div>
+<div class="pagehead"><h2>ثبت سفارش تبلیغ</h2></div><div class="glass panel" id="marketOrder">
+<div class="formgrid"><div><label>جایگاه تبلیغ</label><select id="marketSlot" class="field" onchange="marketReprice()"></select></div><div><label>مدت نمایش</label><select id="marketDuration" class="field" onchange="marketReprice()"></select></div><div><label>عنوان تبلیغ</label><input id="marketTitle" class="field" maxlength="90" placeholder="مثلاً معرفی فروشگاه من"></div><div><label>لینک مقصد</label><input id="marketUrl" class="field" type="url" placeholder="https://..."></div><div class="full"><label>توضیح کوتاه</label><textarea id="marketDescription" class="field" rows="3" maxlength="1000" placeholder="در چند کلمه بگو تبلیغت درباره چیه."></textarea></div><div class="full"><label>تصویر تبلیغ</label><input id="marketImage" class="field" type="file" accept="image/png,image/jpeg,image/webp"></div></div>
+<div class="row" style="justify-content:space-between;margin-top:12px"><strong>مبلغ نهایی: <span id="marketTotal" class="market-price">—</span></strong><button class="btn primary" onclick="submitMarketOrder()">ثبت سفارش</button></div>
+<div id="marketPayment" class="item hide"></div><h3>سفارش‌های من</h3><div id="myMarketOrders"></div></div></section>
+<section id="accountPage" data-page="account" class="page glass panel" style="margin-top:22px"><div class="pagehead"><h2>حساب من</h2><button class="btn" onclick="authOpen('in')">ورود یا ساخت حساب</button></div><div id="accountDetails" class="item">برای دیدن اطلاعات حسابت، اول وارد شو.</div><button class="btn danger" onclick="auth('out')">خروج از حساب</button></section>
+<footer class="vexo-support-footer"><span>جایی گیر کردی؟ ما کنارتم.</span><a href="https://rubika.ir/Support_VEXO" target="_blank" rel="noopener noreferrer">پشتیبانی : https://rubika.ir/Support_VEXO</a><small>VEXO © <span id="supportYear"></span></small></footer>
+<nav class="bottomnav glass" aria-label="منوی اصلی">
+  <button class="active" data-nav="home" onclick="setPage('home')"><b>⌂</b><span>خانه</span></button>
+  <button data-nav="projects" onclick="setPage('projects')"><b>▣</b><span>پروژه‌ها</span></button>
+  <button data-nav="database" onclick="setPage('database')"><b>▤</b><span>دیتابیس</span></button>
+  <button data-nav="market" onclick="setPage('market')"><b>◇</b><span>فروشگاه</span></button>
+  <button data-nav="ads" onclick="setPage('ads')"><b>▧</b><span>تبلیغات</span></button>
+  <button data-nav="account" onclick="setPage('account')"><b>◉</b><span>حساب من</span></button>
+</nav>
+<input id="zipInput" type="file" accept=".zip" hidden onchange="importZip(this.files[0])"><input id="fileInput" type="file" multiple hidden onchange="importFiles(this.files)"><div class="modalback" id="authModal" onclick="if(event.target===this)authClose()"><div class="modal glass auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="auth-top"><div class="auth-mark">V</div><button class="btn auth-close" onclick="authClose()" aria-label="بستن">✕</button></div>
+  <h2 id="authTitle">ورود به VEXO</h2><p id="authSubtitle" class="muted">به فضای ساخت سایت خودت خوش آمدی.</p>
+  <div class="auth-tabs"><button id="authLoginTab" class="active" onclick="setAuthMode('in')">ورود</button><button id="authRegisterTab" onclick="setAuthMode('up')">ساخت حساب رایگان</button></div>
+  <label for="authUsername">نام کاربری</label><input id="authUsername" class="field" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="24" placeholder="مثلاً elvin_007">
+  <label for="authPassword">رمز عبور</label><div class="password-wrap"><input id="authPassword" class="field" type="password" autocomplete="current-password" placeholder="رمز عبور"><button type="button" class="password-toggle" onclick="togglePassword()">نمایش</button></div>
+  <div id="authRegisterFields" class="hide"><label for="authRepeat">تکرار رمز عبور</label><input id="authRepeat" class="field" type="password" autocomplete="new-password" placeholder="رمز عبور را دوباره وارد کن"><label for="authName">نام نمایشی <small>(اختیاری)</small></label><input id="authName" class="field" maxlength="40" placeholder="نامی که در VEXO دیده می‌شود"></div>
+  <div id="authNote" class="auth-note" role="status">نام کاربری و رمز عبورت را وارد کن.</div>
+  <button id="authSubmitBtn" class="btn primary auth-submit" onclick="submitAuth()">ورود به حساب</button>
+  <button id="authLogoutBtn" class="btn danger auth-logout hide" onclick="auth('out')">خروج از حساب</button>
+  <p class="auth-footnote">برای این روش ثبت‌نام، ایمیل لازم نیست؛ رمز عبور توسط سامانه امن Supabase مدیریت می‌شود.</p>
+</div></div><div class="toast" id="toast"></div>
+<script>
+const SUPABASE_URL='https://hrxrayyqmqtedpbefqxj.supabase.co';const SUPABASE_KEY='sb_publishable_u7wN-wBZExpnar9Nr0S7Yw_A6jlGzMT';const sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);let files={'index.html':'<!doctype html>\n<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>وب‌سایت من</title><link rel="stylesheet" href="style.css"></head><body><h1>سلام! به وب‌سایت من خوش آمدی.</h1><script src="script.js"><\/script></body></html>','style.css':'body{font-family:Arial,sans-serif;background:#f0f8ff;color:#16344e;padding:40px}h1{color:#168cf0}','script.js':'console.log("Hello from VEXO");'};let active='index.html',user=null,projectId=null,publishedId=null,dbId=null,tableId=null,tables=[],columns=[];const $=id=>document.getElementById(id);function toast(t){$('toast').textContent=t;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',3300)}function go(id){$(id).scrollIntoView({behavior:'smooth'})}function safeName(s){return /^[a-zA-Z_][a-zA-Z0-9_]{0,39}$/.test(s)}function renderFiles(){const l=$('fileList');l.innerHTML='';Object.keys(files).sort().forEach(n=>{const b=document.createElement('button');b.className='fileitem'+(n===active?' active':'');b.textContent='▤  '+n;b.onclick=()=>selectFile(n);l.append(b)})}function saveCurrent(){if(active)files[active]=$('codeEditor').value}function selectFile(n){saveCurrent();active=n;$('activeFile').textContent=n;$('codeEditor').value=files[n]??'';renderFiles();if(n==='index.html')updatePreview()}$('codeEditor').addEventListener('input',()=>{files[active]=$('codeEditor').value});function updatePreview(){saveCurrent();let html=files['index.html']||'<h1>index.html پیدا نشد</h1>';const frame=$('preview'),doc=frame.contentDocument;doc.open();doc.write(html);doc.close();const css=files['style.css'];if(css){const s=doc.createElement('style');s.textContent=css;doc.head.append(s)}const js=files['script.js'];if(js){const s=doc.createElement('script');s.textContent=js;doc.body.append(s)}}function newFile(){const n=prompt('نام فایل را وارد کن:');if(!n)return;if(files[n]!==undefined)return toast('این فایل وجود دارد.');files[n]='';selectFile(n);toast('فایل ساخته شد.')}function renameFile(){if(!active)return;const n=prompt('نام جدید فایل:',active);if(!n||n===active)return;if(files[n]!==undefined)return toast('نام تکراری است.');files[n]=files[active];delete files[active];active=n;selectFile(n)}function deleteFile(){if(!active)return;if(Object.keys(files).length===1)return toast('حداقل یک فایل نگه دار.');if(!confirm('فایل حذف شود؟'))return;delete files[active];selectFile(Object.keys(files)[0])}async function importFiles(list){for(const f of list||[]){if(f.size>2e6){toast('حداکثر حجم هر فایل ۲ مگابایت است.');continue}files[f.webkitRelativePath||f.name]=await f.text()}selectFile(Object.keys(files)[0]);toast('فایل‌ها وارد شدند.')}async function importZip(f){if(!f)return;if(!window.JSZip)return toast('کتابخانه ZIP بارگذاری نشده.');try{const z=await JSZip.loadAsync(f);let c=0;for(const [n,x] of Object.entries(z.files)){if(x.dir||n.startsWith('__MACOSX/'))continue;if(x._data?.uncompressedSize>2e6)continue;files[n]=await x.async('string');c++}selectFile(Object.keys(files).find(x=>x.endsWith('index.html'))||Object.keys(files)[0]);toast(c+' فایل وارد شد.')}catch(e){toast('ZIP قابل خواندن نیست.')}}async function downloadZip(){saveCurrent();const z=new JSZip();Object.entries(files).forEach(([n,c])=>z.file(n,c));const blob=await z.generateAsync({type:'blob'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vexo-project.zip';a.click();URL.revokeObjectURL(a.href)}let authMode='in';
+function authOpen(mode='in'){
+  if(!sb){toast('ارتباط با سرویس ورود برقرار نشد. اینترنت را بررسی و صفحه را تازه‌سازی کن.');return}
+  setAuthMode(mode);$('authModal').style.display='grid';document.body.classList.add('auth-open');
+  setTimeout(()=>$('authUsername').focus(),80);
+}
+function authClose(){$('authModal').style.display='none';document.body.classList.remove('auth-open')}
+function usernameEmail(u){return u.trim().toLowerCase()+'@accounts.vexo.invalid'}
+function setAuthMode(mode){
+  authMode=mode==='up'?'up':'in';
+  const registering=authMode==='up';
+  $('authTitle').textContent=registering?'ساخت حساب VEXO':'ورود به VEXO';
+  $('authSubtitle').textContent=registering?'فقط یک نام کاربری و رمز عبور انتخاب کن.':'به فضای ساخت سایت خودت خوش آمدی.';
+  $('authRegisterFields').classList.toggle('hide',!registering);
+  $('authRepeat').required=registering;
+  $('authPassword').setAttribute('autocomplete',registering?'new-password':'current-password');
+  $('authLoginTab').classList.toggle('active',!registering);
+  $('authRegisterTab').classList.toggle('active',registering);
+  $('authSubmitBtn').textContent=registering?'ساخت حساب رایگان':'ورود به حساب';
+  $('authNote').className='auth-note';
+  $('authNote').textContent=registering?'نام کاربری باید ۳ تا ۲۴ حرف انگلیسی، عدد یا زیرخط باشد. رمز عبور حداقل ۸ کاراکتر باشد.':'نام کاربری و رمز عبورت را وارد کن.';
+  $('authLogoutBtn').classList.toggle('hide',!user);
+}
+function togglePassword(){const p=$('authPassword');const visible=p.type==='password';p.type=visible?'text':'password';document.querySelector('.password-toggle').textContent=visible?'مخفی':'نمایش'}
+function authMessage(message,type='error'){$('authNote').textContent=message;$('authNote').className='auth-note '+type}
+function authErrorText(error,mode){
+ const raw=String(error?.message||error||'');const code=String(error?.code||'');const name=String(error?.name||'');const all=raw+' '+code+' '+name;
+ if(/user_already_exists|already registered|user already exists|duplicate key|profiles_username_unique/i.test(all))return 'این نام کاربری قبلاً استفاده شده است. یک نام دیگر انتخاب کن.';
+ if(/invalid_credentials|invalid login credentials/i.test(all))return 'نام کاربری یا رمز عبور درست نیست. دوباره بررسی کن.';
+ if(/email_not_confirmed|email not confirmed/i.test(all))return 'تأیید ایمیل در Supabase روشن است؛ برای حساب‌های بدون ایمیل واقعی باید گزینه Confirm email خاموش باشد.';
+ if(/signup_disabled|email_provider_disabled|signups not allowed/i.test(all))return 'ثبت‌نام در تنظیمات Supabase غیرفعال است. از بخش Authentication، ثبت‌نام کاربران را فعال کن.';
+ if(/weak_password|password.*(weak|short|least)/i.test(all))return 'رمز عبور ضعیف است؛ یک رمز قوی‌تر با حداقل ۸ کاراکتر انتخاب کن.';
+ if(/rate_limit|rate limit|too many requests|over_email_send_rate_limit/i.test(all))return 'تعداد تلاش‌ها زیاد شده است. کمی بعد دوباره امتحان کن.';
+ if(/failed to fetch|network|fetch error|load failed/i.test(all))return 'اتصال اینترنت یا دسترسی به Supabase برقرار نیست. اتصال را بررسی کن.';
+ if(/database error saving new user|trigger|profiles/i.test(all))return 'ساخت حساب در جدول کاربران کامل نشد. ممکن است نام کاربری تکراری باشد یا Trigger جدول profiles نیاز به بررسی داشته باشد.';
+ if(mode==='up'&&/invalid email|validation_failed/i.test(all))return 'Supabase این شناسه ورود را نپذیرفت. تنظیمات ورود با نام کاربری باید بررسی شود.';
+ return raw||'عملیات انجام نشد. دوباره تلاش کن.';
+}
+async function submitAuth(){return auth(authMode)}
+['authUsername','authPassword','authRepeat','authName'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitAuth()}}));
+async function auth(mode){
+ if(!sb){authMessage('سرویس ورود بارگذاری نشده است. صفحه را تازه‌سازی کن.');return}
+ if(mode==='out'){
+  try{const r=await sb.auth.signOut();if(r.error)throw r.error;user=null;projectId=null;publishedId=null;authClose();renderAccount();setPage('home');toast('از حساب خارج شدی.');}
+  catch(e){authMessage(authErrorText(e,'out'));}
+  return;
+ }
+ const username=$('authUsername').value.trim().toLowerCase();
+ const password=$('authPassword').value;const repeat=$('authRepeat').value;
+ if(!/^[a-z0-9_]{3,24}$/.test(username)){authMessage('نام کاربری باید ۳ تا ۲۴ حرف انگلیسی، عدد یا زیرخط باشد.');$('authUsername').focus();return}
+ if(!password){authMessage('رمز عبور را وارد کن.');$('authPassword').focus();return}
+ if(mode==='up'&&password.length<8){authMessage('رمز عبور باید حداقل ۸ کاراکتر باشد.');$('authPassword').focus();return}
+ if(mode==='up'&&password!==repeat){authMessage('تکرار رمز عبور با رمز اصلی یکسان نیست.');$('authRepeat').focus();return}
+ const btn=$('authSubmitBtn');btn.disabled=true;btn.textContent=mode==='up'?'در حال ساخت حساب…':'در حال ورود…';
+ try{
+  const email=usernameEmail(username);
+  const result=mode==='in'
+   ?await sb.auth.signInWithPassword({email,password})
+   :await sb.auth.signUp({email,password,options:{data:{username,display_name:$('authName').value.trim()||username}}});
+  if(result.error)throw result.error;
+  if(mode==='up'&&!result.data.session){
+   user=null;
+   authMessage('ثبت‌نام ورود خودکار نداد؛ معمولاً Confirm email روشن است یا این نام قبلاً ثبت شده. در Supabase به Authentication → Providers → Email برو و Confirm email را خاموش کن. اگر حساب در Authentication → Users وجود دارد، همان‌جا آن را تأیید کن و سپس با همین نام کاربری وارد شو. این روش ایمیل واقعی ندارد؛ بنابراین بازیابی رمز از طریق ایمیل فعال نیست.','warning');
+   return;
+  }
+  user=result.data.user||result.data.session?.user||null;
+  if(!user){authMessage('پاسخ ورود کامل نبود. صفحه را تازه‌سازی و دوباره تلاش کن.');return}
+  authClose();await boot();toast(mode==='up'?'حساب ساخته شد؛ خوش آمدی!':'وارد حساب شدی.');
+ }catch(e){const msg=authErrorText(e,mode);authMessage(msg);toast(msg)}
+ finally{btn.disabled=false;btn.textContent=authMode==='up'?'ساخت حساب رایگان':'ورود به حساب'}
+}
+async function saveProject(){saveCurrent();if(!user){authOpen();return toast('برای ذخیره ابری وارد شو.')}const b=$('saveBtn');b.disabled=true;b.textContent='در حال ذخیره…';try{const name=$('projectName').value.trim()||'پروژه جدید';let id=projectId;if(!id){const r=await sb.from('projects').insert({owner_id:user.id,name}).select('id').single();if(r.error)throw r.error;id=r.data.id;projectId=id}else{const r=await sb.from('projects').update({name,updated_at:new Date().toISOString()}).eq('id',id).eq('owner_id',user.id);if(r.error)throw r.error}const d=await sb.from('project_files').delete().eq('project_id',id).eq('owner_id',user.id);if(d.error)throw d.error;const rows=Object.entries(files).map(([path,content])=>({project_id:id,owner_id:user.id,path,content}));if(rows.length){const i=await sb.from('project_files').insert(rows);if(i.error)throw i.error}toast('پروژه در فضای ابری ذخیره شد.');await refreshStats()}catch(e){toast('ذخیره ناموفق: '+(e.message||'خطای نامشخص'))}finally{b.disabled=false;b.textContent='ذخیره تغییرات'}}async function newProject(){if(!user){authOpen();return}if(!confirm('پروژه جدید ساخته شود؟ ابتدا پروژه فعلی را ذخیره کن.'))return;projectId=null;publishedId=null;files={'index.html':'<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>پروژه جدید</title></head><body><h1>سلام VEXO</h1></body></html>'};$('projectName').value='پروژه جدید';selectFile('index.html')}
+function makeCode(){const a=crypto.getRandomValues(new Uint8Array(8));return [...a].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function publishSite(){if(!user){authOpen();return toast('ابتدا وارد حساب شو.')}saveCurrent();const b=document.querySelector('button[onclick="publishSite()"]');b.disabled=true;b.textContent='در حال انتشار…';try{if(!projectId)await saveProject();if(!projectId)throw Error('ذخیره تغییرات انجام نشد.');const payload={owner_id:user.id,project_id:projectId,site_name:$('projectName').value.trim()||'وب‌سایت من',files,is_active:true,updated_at:new Date().toISOString(),published_at:new Date().toISOString()};let r;if(publishedId)r=await sb.from('published_sites').update(payload).eq('id',publishedId).eq('owner_id',user.id).select('id,code').single();else r=await sb.from('published_sites').insert({...payload,code:makeCode()}).select('id,code').single();if(r.error)throw r.error;publishedId=r.data.id;const base=location.origin+location.pathname;const link=base+'?code='+encodeURIComponent(r.data.code);$('publishInfo').innerHTML='لینک انتشار: <a href="'+link+'" target="_blank" rel="noopener">'+link+'</a> <button class="btn" onclick="navigator.clipboard.writeText(\''+link+'\').then(()=>toast(\'کپی شد\'))">کپی لینک</button>';toast('سایت منتشر شد.')}catch(e){toast('انتشار ناموفق: '+(e.message||'خطا'))}finally{b.disabled=false;b.textContent='انتشار سایت'}}async function renderPublished(code){$('app').innerHTML='<div style="font-family:Vazirmatn,sans-serif;text-align:center;padding:40px;color:#12304c">در حال بارگذاری سایت…</div>';try{const r=await sb.from('published_sites').select('files,site_name').eq('code',code).eq('is_active',true).maybeSingle();if(r.error||!r.data)throw Error('notfound');const f=r.data.files||{},html=f['index.html'];if(!html)throw Error('notfound');document.title=r.data.site_name||'VEXO Site';const css=f['style.css']||'',js=f['script.js']||'';if(css)html=html.replace(/<\/head>/i,'<style>'+css.replace(/<\/style/gi,'<\\/style')+'</style></head>');if(js)html=html.replace(/<\/body>/i,'<script>'+js.replace(/<\/script/gi,'<\\/script')+'<\/script></body>');const frame=document.createElement('iframe');frame.setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-popups');frame.style='position:fixed;inset:0;width:100%;height:100%;border:0;background:white';frame.srcdoc=html;document.body.replaceChildren(frame);}catch(_){document.body.innerHTML='<main style="font-family:Vazirmatn,sans-serif;text-align:center;padding:12vh 20px;color:#12304c"><h1>سایت پیدا نشد</h1><p>این لینک نامعتبر است یا سایت غیرفعال شده است.</p><a href="'+location.pathname+'">بازگشت به VEXO</a></main>'}}
+async function refreshStats(){if(!user)return;const [p,s,d,v]=await Promise.all([sb.from('projects').select('id',{count:'exact',head:true}).eq('owner_id',user.id),sb.from('published_sites').select('id',{count:'exact',head:true}).eq('owner_id',user.id),sb.from('databases').select('id',{count:'exact',head:true}).eq('owner_id',user.id),sb.from('subscriptions').select('id').eq('user_id',user.id).eq('status','active').gt('expires_at',new Date().toISOString()).maybeSingle()]);$('projectCount').textContent=p.count??0;$('publishedCount').textContent=s.count??0;$('dbCount').textContent=d.count??0;$('vipState').textContent=v.data?'VIP':'FREE';$('userLabel').textContent=user.user_metadata?.username||'کاربر VEXO'}async function loadAds(){if(!sb)return;if(user){const v=await sb.from('subscriptions').select('id').eq('user_id',user.id).eq('status','active').gt('expires_at',new Date().toISOString()).maybeSingle();if(v.data){$('adBox').classList.add('hide');return}}const r=await sb.from('ads').select('title,body,button_text,target_url,image_url').eq('is_active',true).order('created_at',{ascending:false}).limit(1);if(r.data?.[0]){const a=r.data[0];$('adTitle').textContent=a.title;$('adText').textContent=a.body;$('adLink').textContent=a.button_text||'مشاهده';$('adLink').href=a.target_url;$('adBox').classList.remove('hide')}}
+async function createDatabase(){if(!user){authOpen();return}const name=$('dbName').value.trim()||'دیتابیس من';const r=await sb.from('databases').insert({owner_id:user.id,project_id:projectId,name}).select().single();if(r.error)return toast(r.error.message);dbId=r.data.id;await loadDatabases();toast('دیتابیس ساخته شد.')}async function loadDatabases(){if(!user)return;const r=await sb.from('databases').select('*').eq('owner_id',user.id).order('created_at',{ascending:false});if(r.error)return;const el=$('dbList');el.innerHTML='';r.data.forEach(d=>{const b=document.createElement('button');b.className='btn';b.textContent=d.name;b.onclick=()=>{dbId=d.id;loadTables()};el.append(b)})}async function loadTables(){if(!dbId)return;const r=await sb.from('database_tables').select('*').eq('database_id',dbId).order('name');if(r.error)return toast(r.error.message);tables=r.data;const el=$('tableList');el.innerHTML='';tables.forEach(t=>{const b=document.createElement('button');b.className='btn';b.textContent=t.name;b.onclick=()=>selectTable(t);el.append(b)})}async function createTable(nameArg){if(!user){authOpen();return}const name=nameArg||$('tableName').value.trim();if(!dbId)return toast('ابتدا دیتابیس بساز و انتخاب کن.');if(!safeName(name))return toast('نام جدول انگلیسی و معتبر باشد.');const r=await sb.from('database_tables').insert({database_id:dbId,owner_id:user.id,name}).select().single();if(r.error)return toast(r.error.message);await loadTables();selectTable(r.data);toast('جدول ساخته شد.')}async function selectTable(t){tableId=t.id;$('tableHeading').textContent=t.name;const [c,r]=await Promise.all([sb.from('database_columns').select('*').eq('table_id',t.id).order('created_at'),sb.from('database_records').select('*').eq('table_id',t.id).order('created_at',{ascending:false}).limit(200)]);if(c.error||r.error)return toast('خواندن جدول ناموفق بود.');columns=c.data;renderRecords(r.data)}function renderRecords(rows){const el=$('recordsView');if(!columns.length){el.innerHTML='<p class="muted">ستونی وجود ندارد؛ از افزودن ستون استفاده کن.</p>';return}let h='<table><thead><tr>'+columns.map(c=>'<th>'+escapeHtml(c.name)+'</th>').join('')+'<th>عملیات</th></tr></thead><tbody>';rows.forEach(x=>{h+='<tr>'+columns.map(c=>'<td>'+escapeHtml(String(x.data?.[c.name]??''))+'</td>').join('')+'<td><button class="btn danger" onclick="deleteRecord(\''+x.id+'\')">حذف</button></td></tr>'});el.innerHTML=h+'</tbody></table>'}function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}async function addColumn(nameArg,typeArg){if(!tableId||!user)return toast('ابتدا جدول انتخاب کن.');const name=nameArg||prompt('نام ستون انگلیسی:');if(!name)return;if(!safeName(name))return toast('نام ستون معتبر نیست.');const type=typeArg||prompt('نوع داده: text / number / boolean / date / json','text');if(!['text','number','boolean','date','json'].includes(type))return toast('نوع داده مجاز نیست.');const r=await sb.from('database_columns').insert({table_id:tableId,owner_id:user.id,name,data_type:type}).select().single();if(r.error)return toast(r.error.message);await selectTable(tables.find(x=>x.id===tableId));toast('ستون اضافه شد.')}async function addRecord(){if(!tableId||!columns.length)return toast('ابتدا جدول و ستون بساز.');const data={};for(const c of columns){const v=prompt('مقدار '+c.name+' ('+c.data_type+'):', '');if(v===null)return;data[c.name]=c.data_type==='number'?Number(v):c.data_type==='boolean'?v.toLowerCase()==='true':v}const r=await sb.from('database_records').insert({table_id:tableId,owner_id:user.id,data});if(r.error)return toast(r.error.message);await selectTable(tables.find(x=>x.id===tableId));toast('رکورد اضافه شد.')}async function deleteRecord(id){if(!confirm('رکورد حذف شود؟'))return;const r=await sb.from('database_records').delete().eq('id',id).eq('owner_id',user.id);if(r.error)return toast(r.error.message);await selectTable(tables.find(x=>x.id===tableId))}async function exportRecords(type){if(!tableId)return toast('جدول انتخاب نشده.');const r=await sb.from('database_records').select('data').eq('table_id',tableId);if(r.error)return toast(r.error.message);let content,mime,ext;if(type==='json'){content=JSON.stringify(r.data.map(x=>x.data),null,2);mime='application/json';ext='json'}else{const names=columns.map(x=>x.name);content=[names.join(','),...r.data.map(x=>names.map(n=>'"'+String(x.data?.[n]??'').replace(/"/g,'""')+'"').join(','))].join('\n');mime='text/csv;charset=utf-8';ext='csv'}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+content],{type:mime}));a.download='vexo-export.'+ext;a.click();URL.revokeObjectURL(a.href)}async function runSafeSQL(){const q=$('sqlInput').value.trim().replace(/;\s*$/,'');const out=$('sqlResult');out.textContent='';let m;if((m=q.match(/^CREATE\s+TABLE\s+([a-zA-Z_][\w]*)\s*\(([^)]+)\)$/i))){if(!dbId)return out.textContent='ابتدا دیتابیس انتخاب کن.';await createTable(m[1]);const tid=tableId;for(const part of m[2].split(',')){const z=part.trim().match(/^([a-zA-Z_][\w]*)\s+(TEXT|NUMBER|BOOLEAN|DATE|JSON)$/i);if(!z)return out.textContent='تعریف ستون نامعتبر؛ نوع‌های مجاز TEXT, NUMBER, BOOLEAN, DATE, JSON';await addColumn(z[1],z[2].toLowerCase())}out.textContent='جدول ساخته شد.';return}if((m=q.match(/^SELECT\s+\*\s+FROM\s+([a-zA-Z_][\w]*)$/i))){const t=tables.find(x=>x.name===m[1]);if(!t)return out.textContent='جدول پیدا نشد.';await selectTable(t);out.textContent='نتایج در جدول نمایش داده شد.';return}if((m=q.match(/^DROP\s+TABLE\s+([a-zA-Z_][\w]*)$/i))){const t=tables.find(x=>x.name===m[1]);if(!t)return out.textContent='جدول پیدا نشد.';if(!confirm('جدول و رکوردهای آن حذف شود؟'))return;const r=await sb.from('database_tables').delete().eq('id',t.id).eq('owner_id',user.id);if(r.error)return out.textContent=r.error.message;tableId=null;await loadTables();$('recordsView').innerHTML='';out.textContent='جدول حذف شد.';return}if((m=q.match(/^ALTER\s+TABLE\s+([a-zA-Z_][\w]*)\s+ADD\s+COLUMN\s+([a-zA-Z_][\w]*)\s+(TEXT|NUMBER|BOOLEAN|DATE|JSON)$/i))){const t=tables.find(x=>x.name===m[1]);if(!t)return out.textContent='جدول پیدا نشد.';tableId=t.id;await addColumn(m[2],m[3].toLowerCase());out.textContent='ستون اضافه شد.';return}out.textContent='دستور پشتیبانی نمی‌شود. فقط CREATE TABLE، SELECT *، DROP TABLE و ALTER TABLE ADD COLUMN مجازند.'}
+let marketSlots=[];
+function money(n){return new Intl.NumberFormat('fa-IR').format(Number(n)||0)+' تومان'}
+function marketMessage(id,message,isError=false){const el=$(id);if(!el)return;el.textContent=message;el.classList.toggle('error',!!isError)}
+async function loadMarket(){
+  if(!sb){marketMessage('marketSlots','اتصال دیتابیس برقرار نیست؛ صفحه را دوباره بارگذاری کن.',true);return}
+  const slotsEl=$('marketSlots'),selectEl=$('marketSlot'),featuredEl=$('marketFeatured');
+  if(!slotsEl||!selectEl)return;
+  slotsEl.textContent='داریم جایگاه‌های تبلیغاتی رو می‌گیریم…';
+  if(featuredEl)featuredEl.textContent='';
+  try{
+    const [sl,featured]=await Promise.all([
+      sb.from('market_slots').select('id,code,name,description,price_per_day,capacity,allowed_days,is_active,sort_order').eq('is_active',true).order('sort_order',{ascending:true}),
+      sb.from('market_public_ads').select('id,title,description,image_url,target_url,slot_code,starts_at').order('starts_at',{ascending:false}).limit(30)
+    ]);
+    marketSlots=sl.data||[];
+    slotsEl.innerHTML='';selectEl.innerHTML='';
+    if(sl.error){
+      marketMessage('marketSlots','دریافت جایگاه‌ها ناموفق بود: '+sl.error.message+' — احتمالاً Migration تبلیغات هنوز روی دیتابیس اجرا نشده.',true);
+    }else if(!marketSlots.length){
+      marketMessage('marketSlots','فعلاً جایگاه تبلیغاتی فعالی نداریم.');
+    }else{
+      marketSlots.forEach(x=>{
+        const card=document.createElement('div');card.className='market-card';
+        const tag=document.createElement('span');tag.className='tag';tag.textContent=x.code;
+        const title=document.createElement('h3');title.textContent=x.name;
+        const desc=document.createElement('p');desc.className='muted';desc.textContent=x.description||'';
+        const price=document.createElement('div');price.className='market-price';price.textContent=money(x.price_per_day)+'/روز';
+        const cap=document.createElement('p');cap.className='muted';cap.textContent='ظرفیت: '+x.capacity;
+        card.append(tag,title,desc,price,cap);slotsEl.append(card);
+        const option=document.createElement('option');option.value=x.id;option.textContent=x.name+' — '+money(x.price_per_day)+'/روز';selectEl.append(option);
+      });
+    }
+    if(featuredEl){
+      featuredEl.innerHTML='';
+      if(featured.error){marketMessage('marketFeatured','نمایش تبلیغات ویژه فعلاً ممکن نیست: '+featured.error.message,true)}
+      else if(!(featured.data||[]).length){marketMessage('marketFeatured','هنوز تبلیغ تأییدشده‌ای برای نمایش نداریم.')}
+      else (featured.data||[]).forEach(x=>{
+        const card=document.createElement('a');card.className='market-card';card.href=x.target_url||'#';card.target='_blank';card.rel='noopener noreferrer';
+        if(x.image_url){const img=document.createElement('img');img.src=x.image_url;img.alt='';img.loading='lazy';img.style='width:100%;height:110px;object-fit:cover;border-radius:12px';card.append(img)}
+        const title=document.createElement('b');title.textContent=x.title||'تبلیغ ویژه';card.append(title);
+        const desc=document.createElement('p');desc.className='muted';desc.textContent=x.description||'';card.append(desc);featuredEl.append(card);
+      });
+    }
+    const targets={home_banner:$('marketHomeAds'),projects:$('marketProjectAds'),templates:$('marketTemplateAds'),explore:featuredEl};
+    Object.values(targets).forEach(el=>{if(el)el.innerHTML=''});
+    if(!featured.error)(featured.data||[]).forEach(x=>{const host=targets[x.slot_code];if(!host)return;const card=document.createElement('a');card.className='market-card';card.href=x.target_url||'#';card.target='_blank';card.rel='noopener noreferrer';if(x.image_url){const img=document.createElement('img');img.src=x.image_url;img.alt='';img.loading='lazy';img.style='width:100%;height:110px;object-fit:cover;border-radius:12px';card.append(img)}const title=document.createElement('b');title.textContent=x.title||'تبلیغ ویژه';card.append(title);const desc=document.createElement('p');desc.className='muted';desc.textContent=x.description||'';card.append(desc);host.append(card)});
+    marketReprice();await loadMyMarketOrders();
+  }catch(err){console.error('VEXO ads load error:',err);marketMessage('marketSlots','یه مشکلی موقع بارگذاری تبلیغات پیش اومد: '+(err?.message||'خطای ناشناخته'),true)}
+}
+function marketReprice(){
+  const slotEl=$('marketSlot'),durationEl=$('marketDuration'),totalEl=$('marketTotal');if(!slotEl||!durationEl||!totalEl)return;
+  const sl=marketSlots.find(x=>String(x.id)===String(slotEl.value));
+  if(!sl){durationEl.innerHTML='';totalEl.textContent='—';return}
+  const durations=Array.isArray(sl.allowed_days)&&sl.allowed_days.length?sl.allowed_days:[1,3,7,14,30];
+  const previous=durationEl.value;durationEl.innerHTML='';
+  durations.forEach(n=>{const option=document.createElement('option');option.value=n;option.textContent=n+' روز';durationEl.append(option)});
+  if(durations.some(n=>String(n)===previous))durationEl.value=previous;
+  totalEl.textContent=money(Number(sl.price_per_day)*Number(durationEl.value||durations[0]));
+}
+async function submitMarketOrder(){
+  if(!sb)return toast('اتصال دیتابیس برقرار نیست؛ صفحه رو تازه کن.');
+  if(!user){authOpen();return toast('برای ثبت سفارش اول وارد حسابت شو.')}
+  const slot=$('marketSlot')?.value,title=$('marketTitle')?.value.trim(),url=$('marketUrl')?.value.trim(),description=$('marketDescription')?.value.trim(),days=Number($('marketDuration')?.value);
+  if(!slot)return toast('اول یک جایگاه تبلیغاتی انتخاب کن.');
+  if(!title||title.length<3||!description||description.length<5||!/^https:\/\//i.test(url||''))return toast('عنوان، توضیح حداقل ۵ حرفی و لینک معتبر HTTPS لازمه.');
+  const button=document.querySelector('#marketOrder button[onclick="submitMarketOrder()"]');if(button){button.disabled=true;button.textContent='در حال ثبت سفارش…'}
+  try{
+    let image_url=null;const file=$('marketImage')?.files?.[0];
+    if(file){
+      if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>5*1024*1024)throw new Error('تصویر باید PNG/JPG/WEBP و حداکثر ۵ مگابایت باشه.');
+      const path=user.id+'/'+crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+      const upload=await sb.storage.from('vexo-market').upload(path,file,{upsert:false,contentType:file.type});
+      if(upload.error)throw new Error('بارگذاری تصویر ناموفق بود: '+upload.error.message);
+      image_url=sb.storage.from('vexo-market').getPublicUrl(path).data.publicUrl;
+    }
+    const result=await sb.from('market_orders').insert({slot_id:slot,duration_days:days,title,description,target_url:url,image_url}).select('id,amount').single();
+    if(result.error)throw new Error(result.error.message);
+    const payment=$('marketPayment');payment.classList.remove('hide');payment.innerHTML='<b>سفارشت ثبت شد: '+escapeHtml(result.data.id)+'</b><p>مبلغ نهایی: '+money(result.data.amount)+'</p><p>حالا راهنمای پرداخت رو ببین و رسید رو برای پشتیبانی بفرست. سفارش بعد از بررسی فعال می‌شه.</p><div id="marketPayInfo"></div>';
+    await showMarketPayment();await loadMyMarketOrders();toast('سفارش ثبت شد؛ منتظر تأیید پرداخت و بررسی مدیر بمون.');
+  }catch(err){console.error('VEXO ad order error:',err);toast('ثبت سفارش انجام نشد: '+(err?.message||'خطای ناشناخته'))}
+  finally{if(button){button.disabled=false;button.textContent='ثبت سفارش'}}
+}
+async function showMarketPayment(){
+  const info=$('marketPayInfo');if(!info)return;
+  if(!sb){info.textContent='اتصال دیتابیس برقرار نیست.';return}
+  try{const result=await sb.rpc('market_public_settings');if(result.error)throw result.error;const v=result.data||{};
+    info.innerHTML='<p><b>شماره کارت:</b> '+escapeHtml(v.card_number||'هنوز تنظیم نشده')+'</p><p><b>صاحب کارت:</b> '+escapeHtml(v.card_owner||'—')+'</p><p>'+escapeHtml(v.payment_guide||'رسید رو برای پشتیبانی بفرست.')+'</p><a class="btn primary" target="_blank" rel="noopener noreferrer" href="'+escapeHtml(v.rubika_support||'https://rubika.ir/Support_VEXO')+'">رفتن به پشتیبانی روبیکا</a>';
+  }catch(err){console.error('VEXO payment settings error:',err);info.textContent='راهنمای پرداخت بارگذاری نشد: '+(err?.message||'خطای ناشناخته')}
+}
+async function loadMyMarketOrders(){
+  const host=$('myMarketOrders');if(!host)return;
+  if(!user){host.textContent='برای دیدن سفارش‌هات وارد حسابت شو.';return}
+  try{const result=await sb.from('market_orders').select('id,title,amount,duration_days,payment_status,order_status,created_at').eq('buyer_id',user.id).order('created_at',{ascending:false}).limit(30);
+    if(result.error)throw result.error;host.innerHTML='';
+    if(!(result.data||[]).length){host.textContent='هنوز سفارشی ثبت نکردی.';return}
+    (result.data||[]).forEach(x=>{const item=document.createElement('div');item.className='item';const title=document.createElement('b');title.textContent=x.title;const amount=document.createElement('p');amount.textContent=money(x.amount)+' | '+x.duration_days+' روز';const status=document.createElement('p');status.className='muted';status.textContent='پرداخت: '+x.payment_status+' | وضعیت سفارش: '+x.order_status;item.append(title,amount,status);if(x.payment_status==='pending'){const btn=document.createElement('button');btn.className='btn';btn.textContent='راهنمای پرداخت';btn.onclick=showMarketPayment;item.append(btn)}host.append(item)});
+  }catch(err){console.error('VEXO my ad orders error:',err);host.textContent='دریافت سفارش‌هات با خطا روبه‌رو شد: '+(err?.message||'خطای ناشناخته')}
+}
+function useMarketTemplate(kind){const templates={portfolio:'<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>نمونه‌کار من</title><style>body{font-family:Arial;background:#eef8ff;color:#173c5a;text-align:center;padding:10vh 20px}main{max-width:760px;margin:auto;background:white;padding:45px;border-radius:24px;box-shadow:0 20px 60px #168cf033}a{color:#168cf0}</style><main><h1>سلام، من [نام شما] هستم</h1><p>طراح و توسعه‌دهنده وب</p><h2>نمونه‌کارها</h2><p>پروژه‌های منتخب من</p><a href="#contact">ارتباط با من</a></main></html>',business:'<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>کسب‌وکار من</title><style>body{font-family:Arial;background:#f2f9ff;color:#173c5a;padding:30px}main{max-width:850px;margin:auto;background:white;padding:40px;border-radius:22px}button{background:#168cf0;color:white;border:0;padding:12px 20px;border-radius:10px}</style><main><h1>نام کسب‌وکار</h1><p>خدمات حرفه‌ای با کیفیت و پشتیبانی مناسب</p><h2>خدمات ما</h2><p>خدمت اول · خدمت دوم · خدمت سوم</p><button>تماس با ما</button></main></html>',product:'<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>معرفی محصول</title><style>body{font-family:Arial;background:linear-gradient(130deg,#dff4ff,#fff);color:#173c5a;text-align:center;padding:12vh 20px}article{max-width:700px;margin:auto;background:#ffffffd9;padding:40px;border-radius:25px}button{background:#168cf0;color:white;border:0;padding:13px 22px;border-radius:12px}</style><article><h1>نام محصول</h1><p>توضیح کوتاه و ارزش پیشنهادی محصول شما</p><h2>ویژگی‌های کلیدی</h2><p>ویژگی اول · ویژگی دوم · ویژگی سوم</p><button>اطلاعات بیشتر</button></article></html>'};files={'index.html':templates[kind]};projectId=null;publishedId=null;$('projectName').value='قالب '+kind;selectFile('index.html');setPage('projects');toast('قالب در ویرایشگر بارگذاری شد؛ آن را ویرایش و ذخیره کن.')}function openTemplates(){setPage('market');const target=$('marketTemplates');if(target)target.scrollIntoView({behavior:'smooth',block:'start'})}
+function quickStart(){setPage('market');const target=$('marketTemplates');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});toast('یک قالب آماده انتخاب کن تا سایتت را بدون شروع از صفحه خالی بسازی.')}
+function showHelp(){const existing=$('helpModal');if(existing){existing.style.display='grid';return}const box=document.createElement('div');box.id='helpModal';box.className='modalback';box.onclick=e=>{if(e.target===box)box.remove()};box.innerHTML='<div class="modal glass help-card" role="dialog" aria-modal="true"><div class="auth-top"><div class="auth-mark">?</div><button class="btn" onclick="document.getElementById(\'helpModal\').remove()">بستن</button></div><h2>شروع کار با VEXO</h2><ol><li><b>قالب آماده را انتخاب کن.</b><br>از فروشگاه یک طرح نزدیک به سلیقه‌ات بردار.</li><li><b>سایتت را ویرایش کن.</b><br>قالب انتخابی در بخش پروژه‌ها باز می‌شود و می‌توانی فایل‌های آن را تغییر بدهی.</li><li><b>پروژه را ذخیره کن.</b><br>برای ذخیره آنلاین باید وارد حساب شوی.</li><li><b>سایت را منتشر کن.</b><br>بعد از ذخیره، دکمه انتشار لینک سایت را می‌سازد.</li></ol><p class="muted">هر وقت به کمک نیاز داشتی، از همین دکمه راهنما استفاده کن.</p></div>';document.body.append(box);box.style.display='grid'}
+document.getElementById('supportYear').textContent=new Date().getFullYear();
+function setPage(name){document.querySelectorAll('.page[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===name));const activeNav=(name==='vip'||name==='dashboard')?'home':name;document.querySelectorAll('.bottomnav [data-nav]').forEach(x=>x.classList.toggle('active',x.dataset.nav===activeNav));window.scrollTo({top:0,behavior:'smooth'});if(name==='market'||name==='ads')loadMarket();if(name==='account')renderAccount();if(name==='vip')loadVipInfo();if(name==='dashboard'&&user)refreshStats()}function renderAccount(){const el=$('accountDetails');if(!user){el.textContent='برای استفاده از امکانات حساب وارد شو.';return}el.innerHTML='<b>نام کاربری:</b> '+escapeHtml(user.user_metadata?.username||'—')+'<br><b>شناسه حساب:</b> <code>'+escapeHtml(user.id)+'</code>'}async function loadVipInfo(){if(!user){$('vipPageState').textContent='FREE';$('vipExpiry').textContent='برای مشاهده وضعیت وارد شو.';return}const v=await sb.from('subscriptions').select('expires_at').eq('user_id',user.id).eq('status','active').gt('expires_at',new Date().toISOString()).maybeSingle();$('vipPageState').textContent=v.data?'VIP':'FREE';$('vipExpiry').textContent=v.data?'فعال تا '+new Date(v.data.expires_at).toLocaleDateString('fa-IR'):'بدون اشتراک فعال'}async function boot(){if(!sb){toast('Supabase بارگذاری نشد.');return}const code=new URLSearchParams(location.search).get('code');if(code){await renderPublished(code);return}const r=await sb.auth.getUser();user=r.data.user;if(user){await refreshStats();await loadDatabases()}await loadAds();renderFiles();selectFile('index.html');renderAccount();setPage('home');}boot().finally(()=>{const l=document.getElementById('vexoLoader');if(l){l.classList.add('is-hidden');setTimeout(()=>l.remove(),650)}});setTimeout(()=>{const l=document.getElementById('vexoLoader');if(l){l.classList.add('is-hidden');setTimeout(()=>l.remove(),650)}},12000);
+</script></body></html>
